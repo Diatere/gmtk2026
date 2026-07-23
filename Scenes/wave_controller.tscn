@@ -1,9 +1,66 @@
-[gd_scene load_steps=2 format=3 uid="uid://bd1nafxqh05of"]
+[gd_scene load_steps=8 format=3 uid="uid://bd1nafxqh05of"]
 
 [ext_resource type="Script" path="res://Scripts/wave_controller.gd" id="1_qlpfw"]
+[ext_resource type="PackedScene" uid="uid://clh8j6wor8g47" path="res://Scenes/rand_delay.tscn" id="2_d1xn2"]
+
+[sub_resource type="Gradient" id="Gradient_n1u14"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0cvvn"]
+gradient = SubResource("Gradient_n1u14")
+
+[sub_resource type="Gradient" id="Gradient_hdnvs"]
+colors = PackedColorArray(0, 1, 0, 1, 0, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cd5ua"]
+gradient = SubResource("Gradient_hdnvs")
+
+[sub_resource type="LabelSettings" id="LabelSettings_vd3rk"]
+font_size = 30
+font_color = Color(0, 0, 0, 1)
 
 [node name="Wave Controller" type="Node2D"]
 script = ExtResource("1_qlpfw")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="SpawnDelay" parent="." instance=ExtResource("2_d1xn2")]
+
+[node name="WaveTimer" type="Timer" parent="."]
 one_shot = true
+
+[node name="ProgressBar" type="TextureProgressBar" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.5
+offset_top = -26.5
+offset_right = 113.5
+offset_bottom = 26.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_0cvvn")
+texture_progress = SubResource("GradientTexture2D_cd5ua")
+
+[node name="ProgressCounter" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "10"
+label_settings = SubResource("LabelSettings_vd3rk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="WaveTimer" to="." method="_on_wave_timer_timeout"]

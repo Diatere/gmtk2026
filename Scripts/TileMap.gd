@@ -2,10 +2,13 @@ extends TileMap
 
 #Code based on: https://github.com/Goldenlion5648/GodotAStarGridDemo/tree/master
 @onready var enemyScene = preload("res://Scenes/enemy_base.tscn")
+@onready var castleScene = preload("res://Scenes/Towers/castle.tscn")
 @onready var waveController = $"../Wave Controller"
 @onready var bloodLabel = $Blood
+@onready var waveStartButton = $"../WaveStartButton"
 
-var blood = 100
+var blood = 50
+var displayedBlood = blood
 var astargrid = AStarGrid2D.new()
 var path:Array[Vector2]
 var canEdit:bool = true
@@ -15,8 +18,10 @@ const main_layer = 0
 const main_source = 0
 const emptyAtlasCoords = Vector2i(2,0)
 const tempTileCoords = Vector2i(999, 999)
-const gridRect = Rect2i(0, 0, 13, 10)
-const selectRect = Rect2i(14,4, 3,2)
+const spawnTileCoords = Vector2i(1,1)
+const castleTileCoords = Vector2i(12, 1) #TODO - Change this to instead be based on tilegrid
+const gridRect = Rect2i(0, 0, 14, 10)
+const selectRect = Rect2i(15,4, 3,2)
 
 const dataWeight = "weight"
 const dataReplaceable = "replaceable"
@@ -27,11 +32,21 @@ signal WaveStart(path:Array[Vector2])
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	SignalBus.AddBlood.connect(Add_Blood)
+	SignalBus.WaveOver.connect(Wave_Over)
+	
+	#Setup stuff
 	Setup_Grid()
 	Update_Blood_Label()
+	
+	#Castle persists between waves, so is placed seperataly
+	var castle = castleScene.instantiate()
+	castle.position = map_to_local(castleTileCoords)
+	add_sibling.call_deferred(castle)
 
 func _process(_delta):
 	#NOTE - bad implementation, should look for any mouse event then do thing according to button pressed
+	#Check for mouse input
 	if canEdit:
 		if Input.is_action_pressed("mouse_left"):
 			var mousePos:Vector2 = get_global_mouse_position()
@@ -39,6 +54,14 @@ func _process(_delta):
 		elif Input.is_action_pressed("mouse_right"):
 			var mousePos:Vector2 = get_global_mouse_position()
 			Handle_Cell_Click(local_to_map(mousePos), emptyAtlasCoords)
+	#Update blood label
+	#TODO - GROSS AND YUCKY!!!!! Zero safeguarding if blood is not mult of 5!!
+	if displayedBlood != blood:
+		if displayedBlood > blood:
+			displayedBlood -= 5
+		else:
+			displayedBlood += 5
+		Update_Blood_Label()
 
 #Sets the cell at the given coordinates, if that cell is allowed to be overwritten
 #Also changes the seletected cell if that rect is clicked
@@ -59,12 +82,12 @@ func Handle_Cell_Click(coordinates:Vector2i, newCell:Vector2i):
 func Calculate_Blood(oldCell:Vector2i, newCell:Vector2i):
 	blood -= Get_Atlas_Data(newCell, dataCost)
 	blood += Get_Cell_Data(oldCell, dataCost)
-	Update_Blood_Label()
 
 #Updates the blood label
 func Update_Blood_Label():
-	bloodLabel.text = "Blood: " + str(blood)
+	bloodLabel.text = "Blood: " + str(displayedBlood)
 
+#Creates the grid which is used for pathfinding
 func Setup_Grid():
 	astargrid.region = gridRect
 	astargrid.cell_size = Vector2i(64, 64) #Magic number
@@ -74,13 +97,15 @@ func Setup_Grid():
 
 #Calculates best path
 func Generate_Path():
+	#Clear existing path
+	path.clear()
 	#Get weights
 	for cell in get_used_cells(main_layer):
 		#Checks if cell is in grid
 		if gridRect.has_point(cell):
 			astargrid.set_point_weight_scale(cell, Get_Cell_Data(cell, dataWeight))
 	#Calculate best path
-	var path_grid = astargrid.get_id_path(Vector2i(0,0), Vector2i(gridRect.size.x-1, gridRect.size.y-1))
+	var path_grid = astargrid.get_id_path(spawnTileCoords,castleTileCoords)
 	for cell in path_grid:
 		path.append(to_global(map_to_local(cell)))
 
@@ -112,6 +137,15 @@ func Get_Atlas_Data(atlasIdx: Vector2i, data:String):
 
 func _on_button_pressed():
 	canEdit = false
+	waveStartButton.disabled = true
 	Generate_Path()
 	Place_Towers()
 	emit_signal("WaveStart", path)
+
+func Add_Blood(value:int):
+	blood += value
+	Update_Blood_Label()
+
+func Wave_Over():
+	canEdit = true
+	waveStartButton.disabled = false

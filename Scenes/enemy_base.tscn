@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://bob8knum35keg"]
+[gd_scene load_steps=8 format=3 uid="uid://bob8knum35keg"]
 
 [ext_resource type="Script" path="res://Scripts/enemy_base.gd" id="1_jf8gq"]
 [ext_resource type="Texture2D" uid="uid://boltpbf6aplc" path="res://Sprites/enemy_placeholder.png" id="2_62vl5"]
 [ext_resource type="PackedScene" uid="uid://cxx4h8b3py02w" path="res://Scenes/Collision/soft_collision.tscn" id="3_kiesd"]
+[ext_resource type="PackedScene" uid="uid://clh8j6wor8g47" path="res://Scenes/rand_delay.tscn" id="4_7f7qb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1bul1"]
 radius = 9.0
@@ -42,7 +43,10 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SlowdownCollision"]
 shape = SubResource("CircleShape2D_r8lwj")
 
+[node name="RandDelay" parent="." instance=ExtResource("4_7f7qb")]
+
 [connection signal="DealDamage" from="TowerCollision" to="." method="_on_tower_collision_deal_damage"]
+[connection signal="timeout" from="RandDelay" to="." method="_on_rand_delay_timeout"]
 
 [editable path="EnemyCollision"]
 [editable path="TowerCollision"]

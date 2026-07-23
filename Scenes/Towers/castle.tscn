@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://xikww7ggn1xi"]
+
+[ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_p7xy5"]
+[ext_resource type="Texture2D" uid="uid://b8tm7s7u52ks6" path="res://Sprites/castle_placeholder.png" id="2_y6rab"]
+
+[node name="Castle" instance=ExtResource("1_p7xy5")]
+persistent = true
+health = 150
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_y6rab")

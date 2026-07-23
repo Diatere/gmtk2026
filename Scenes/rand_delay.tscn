@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://clh8j6wor8g47"]
+
+[ext_resource type="Script" path="res://Scripts/rand_delay.gd" id="1_ps0df"]
+
+[node name="RandDelay" type="Timer"]
+one_shot = true
+script = ExtResource("1_ps0df")
