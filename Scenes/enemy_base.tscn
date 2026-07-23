@@ -5,32 +5,33 @@
 [ext_resource type="PackedScene" uid="uid://cxx4h8b3py02w" path="res://Scenes/Collision/soft_collision.tscn" id="3_kiesd"]
 [ext_resource type="PackedScene" uid="uid://clh8j6wor8g47" path="res://Scenes/rand_delay.tscn" id="4_7f7qb"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_1bul1"]
-radius = 9.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_617tf"]
+radius = 4.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r6yxe"]
-radius = 18.0278
+radius = 8.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r8lwj"]
-radius = 18.0
+radius = 8.0
 
 [node name="Enemy" type="CharacterBody2D"]
+collision_mask = 0
 script = ExtResource("1_jf8gq")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(1, 1)
-scale = Vector2(0.175, 0.175)
+scale = Vector2(0.1, 0.1)
 texture = ExtResource("2_62vl5")
 
 [node name="EnemyCollision" parent="." instance=ExtResource("3_kiesd")]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 0
 
 [node name="CollisionShape2D" parent="EnemyCollision" index="0"]
-shape = SubResource("CircleShape2D_1bul1")
-debug_color = Color(0.93849, 0.0417797, 7.70092e-07, 0.419608)
+shape = SubResource("CircleShape2D_617tf")
+debug_color = Color(0.750552, 0.00662515, 0.348473, 0.42)
 
 [node name="TowerCollision" parent="." instance=ExtResource("3_kiesd")]
+collision_layer = 2
 collision_mask = 4
 
 [node name="CollisionShape2D" parent="TowerCollision" index="0"]

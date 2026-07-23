@@ -8,7 +8,7 @@ extends TileMap
 @onready var descriptionLabel = $Description
 @onready var waveStartButton = $"../WaveStartButton"
 
-var blood = 50
+var blood = 1000
 var displayedBlood = blood
 var astargrid = AStarGrid2D.new()
 var path:Array[Vector2]
@@ -19,10 +19,10 @@ const main_layer = 0
 const main_source = 0
 const emptyAtlasCoords = Vector2i(2,0)
 const tempTileCoords = Vector2i(999, 999)
-const spawnTileCoords = Vector2i(1,1)
-const castleTileCoords = Vector2i(12, 1) #TODO - Change this to instead be based on tilegrid
-const gridRect = Rect2i(0, 0, 14, 10)
-const selectRect = Rect2i(15,4,3,1)
+const spawnTileCoords = Vector2i(1,1) #TODO - Change this to instead be based on tilegrid
+const castleTileCoords = Vector2i(25, 18) #TODO - Change this to instead be based on tilegrid
+const gridRect = Rect2i(0, 0, 27, 20)
+const selectRect = Rect2i(31,8,2,2)
 const baseDescription = "Click a tower above to select it, then click on the board to place it."
 const dayDescription = "Survive until night!"
 
@@ -31,6 +31,7 @@ const dataReplaceable = "replaceable"
 const dataCost = "cost"
 const dataTowerPath = "towerPath"
 const dataDescription = "description"
+const dataBreakAtlasCoords = "breakAtlasCoords"
 
 signal WaveStart(path:Array[Vector2])
 
@@ -62,12 +63,12 @@ func _process(_delta):
 		elif Input.is_action_pressed("mouse_right"):
 			Handle_Cell_Click(mousePos, emptyAtlasCoords)
 	#Update blood label
-	#TODO - GROSS AND YUCKY!!!!! Zero safeguarding if blood is not mult of 5!!
 	if displayedBlood != blood:
-		if displayedBlood > blood:
-			displayedBlood -= 5
-		else:
-			displayedBlood += 5
+		var diff = blood-displayedBlood
+		@warning_ignore("integer_division")
+		displayedBlood += diff/5
+		if abs(diff) < 5:
+			displayedBlood += diff
 		Update_Blood_Label()
 
 func Set_Description(atlasIdx:Vector2i):
@@ -122,7 +123,6 @@ func Generate_Path():
 
 #Places appropriate towers on each tile
 func Place_Towers():
-	#Get weights
 	for cell in get_used_cells(main_layer):
 		#Checks if cell is in grid
 		if gridRect.has_point(cell):
@@ -161,3 +161,14 @@ func Add_Blood(value:int):
 func Wave_Over():
 	canEdit = true
 	waveStartButton.disabled = false
+	Break_Towers()
+
+#Sets towers to their broken state
+func Break_Towers():
+	for cell in get_used_cells(main_layer):
+		#Checks if cell is in grid
+		if gridRect.has_point(cell):
+			#Check if cell has index for broken state
+			var brokenAtlasCoords:Vector2i = Get_Cell_Data(cell, dataBreakAtlasCoords)
+			if !brokenAtlasCoords == Vector2i.ZERO: #MAGIC NUMBER - just because zero is default doesn't make this ok!!
+				set_cell(main_layer, cell, main_source, brokenAtlasCoords)

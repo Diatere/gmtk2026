@@ -5,7 +5,8 @@
 
 [node name="BigShield" instance=ExtResource("1_7y5uq")]
 modulate = Color(4.42803e-06, 0.980141, 0.896482, 1)
-health = 15
+maxHealth = 15
+bumpPower = 5
 
-[node name="Sprite2D" parent="." index="0"]
+[node name="Sprite2D" parent="." index="1"]
 texture = ExtResource("2_3il1p")
