@@ -15,6 +15,7 @@ texture_region_size = Vector2i(64, 64)
 1:0/0/custom_data_1 = 15
 1:0/0/custom_data_2 = 15
 1:0/0/custom_data_3 = "res://Scenes/Towers/big_shield.tscn"
+1:0/0/custom_data_4 = "Stronger shield."
 2:0/0 = 0
 2:0/0/custom_data_0 = true
 3:0/0 = 0
@@ -22,12 +23,14 @@ texture_region_size = Vector2i(64, 64)
 3:0/0/custom_data_1 = 2
 3:0/0/custom_data_2 = 30
 3:0/0/custom_data_3 = "res://Scenes/Towers/slow_aura.tscn"
+3:0/0/custom_data_4 = "Slows enemies in a radius."
 0:1/0 = 0
 1:1/0 = 0
 1:1/0/custom_data_0 = true
 1:1/0/custom_data_1 = 3
 1:1/0/custom_data_2 = 5
 1:1/0/custom_data_3 = "res://Scenes/Towers/small_shield.tscn"
+1:1/0/custom_data_4 = "Flimsy shield."
 2:1/0 = 0
 3:1/0 = 0
 
@@ -41,6 +44,8 @@ custom_data_layer_2/name = "cost"
 custom_data_layer_2/type = 2
 custom_data_layer_3/name = "towerPath"
 custom_data_layer_3/type = 4
+custom_data_layer_4/name = "description"
+custom_data_layer_4/type = 4
 sources/0 = SubResource("TileSetAtlasSource_3rf7y")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6w4gn"]
@@ -71,22 +76,31 @@ layer_0/tile_data = PackedInt32Array(262159, 65536, 1, 262160, 196608, 0, 262161
 script = ExtResource("2_dgksi")
 
 [node name="Blood" type="Label" parent="TileMap"]
-offset_left = 978.0
-offset_top = 336.0
-offset_right = 1116.0
-offset_bottom = 382.0
+offset_left = 988.0
+offset_top = 210.0
+offset_right = 1126.0
+offset_bottom = 256.0
 text = "Blood: 100"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Description" type="Label" parent="TileMap"]
+offset_left = 971.0
+offset_top = 325.0
+offset_right = 1139.0
+offset_bottom = 450.0
+text = "[Description]"
+horizontal_alignment = 1
+autowrap_mode = 2
+
 [node name="Wave Controller" parent="." instance=ExtResource("3_2oa24")]
-position = Vector2(1037, 438)
+position = Vector2(1026, 604)
 
 [node name="WaveStartButton" type="Button" parent="."]
-offset_left = 977.0
-offset_top = 184.0
-offset_right = 1130.0
-offset_bottom = 240.0
+offset_left = 942.0
+offset_top = 503.0
+offset_right = 1095.0
+offset_bottom = 559.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_6w4gn")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_85j8e")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_gqcfw")

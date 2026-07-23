@@ -7,8 +7,8 @@ extends Node2D
 @onready var progressCounter = $ProgressCounter
 
 var spawnPosition = Vector2.ZERO
-var waveLength:int = 10
-var waveEndDelay:float = 10
+var waveLength:int = 15
+var waveEndDelay:float = 7
 var path:Array[Vector2]
 
 # Called when the node enters the scene tree for the first time.
@@ -52,5 +52,5 @@ func _on_tile_map_wave_start(_path):
 
 func _on_wave_timer_timeout():
 	SignalBus.emit_signal("WaveOver")
-	waveLength += 2
-	waveEndDelay += 2.5
+	waveLength += 3
+	waveEndDelay += 1

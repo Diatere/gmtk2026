@@ -16,7 +16,8 @@ extends CharacterBody2D
 var path:Array[Vector2]
 var nextCell = 0
 
-const enemyBumpPower = 350
+const enemyBumpPower = 200
+const towerBumpPower = 10000
 
 func _ready():
 	SignalBus.WaveOver.connect(On_Wave_Clear)
@@ -42,7 +43,7 @@ func _physics_process(delta):
 			velocity += enemyCollision.Get_Push_Vector()*delta*enemyBumpPower
 		#Check tower collision
 		if towerCollision.Is_Colliding():
-			velocity += towerCollision.Get_Push_Vector()*delta*10000
+			velocity += towerCollision.Get_Push_Vector()*delta*towerBumpPower #TODO - Change so that towers have their own bump power
 		move_and_slide()
 
 func Set_Path(_path):

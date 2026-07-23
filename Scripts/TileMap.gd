@@ -5,6 +5,7 @@ extends TileMap
 @onready var castleScene = preload("res://Scenes/Towers/castle.tscn")
 @onready var waveController = $"../Wave Controller"
 @onready var bloodLabel = $Blood
+@onready var descriptionLabel = $Description
 @onready var waveStartButton = $"../WaveStartButton"
 
 var blood = 50
@@ -21,12 +22,15 @@ const tempTileCoords = Vector2i(999, 999)
 const spawnTileCoords = Vector2i(1,1)
 const castleTileCoords = Vector2i(12, 1) #TODO - Change this to instead be based on tilegrid
 const gridRect = Rect2i(0, 0, 14, 10)
-const selectRect = Rect2i(15,4, 3,2)
+const selectRect = Rect2i(15,4,3,1)
+const baseDescription = "Click a tower above to select it, then click on the board to place it."
+const dayDescription = "Survive until night!"
 
 const dataWeight = "weight"
 const dataReplaceable = "replaceable"
 const dataCost = "cost"
 const dataTowerPath = "towerPath"
+const dataDescription = "description"
 
 signal WaveStart(path:Array[Vector2])
 
@@ -34,7 +38,7 @@ signal WaveStart(path:Array[Vector2])
 func _ready():
 	SignalBus.AddBlood.connect(Add_Blood)
 	SignalBus.WaveOver.connect(Wave_Over)
-	
+	descriptionLabel.text = baseDescription
 	#Setup stuff
 	Setup_Grid()
 	Update_Blood_Label()
@@ -48,12 +52,15 @@ func _process(_delta):
 	#NOTE - bad implementation, should look for any mouse event then do thing according to button pressed
 	#Check for mouse input
 	if canEdit:
+		var mousePos:Vector2 = local_to_map(get_global_mouse_position())
+		if selectRect.has_point(mousePos):
+			Set_Description(get_cell_atlas_coords(main_layer, mousePos))
+		elif descriptionLabel.text != baseDescription:
+			descriptionLabel.text = baseDescription
 		if Input.is_action_pressed("mouse_left"):
-			var mousePos:Vector2 = get_global_mouse_position()
-			Handle_Cell_Click(local_to_map(mousePos), selectedAtlasCoords)
+			Handle_Cell_Click(mousePos, selectedAtlasCoords)
 		elif Input.is_action_pressed("mouse_right"):
-			var mousePos:Vector2 = get_global_mouse_position()
-			Handle_Cell_Click(local_to_map(mousePos), emptyAtlasCoords)
+			Handle_Cell_Click(mousePos, emptyAtlasCoords)
 	#Update blood label
 	#TODO - GROSS AND YUCKY!!!!! Zero safeguarding if blood is not mult of 5!!
 	if displayedBlood != blood:
@@ -62,6 +69,10 @@ func _process(_delta):
 		else:
 			displayedBlood += 5
 		Update_Blood_Label()
+
+func Set_Description(atlasIdx:Vector2i):
+	descriptionLabel.text = "Cost: " + str(Get_Atlas_Data(atlasIdx, dataCost)) + "\n" + str(Get_Atlas_Data(atlasIdx, dataDescription))
+	#descriptionLabel.text = Get_Cell_Data(local_to_map(mousePos), dataDescription)
 
 #Sets the cell at the given coordinates, if that cell is allowed to be overwritten
 #Also changes the seletected cell if that rect is clicked
@@ -138,6 +149,7 @@ func Get_Atlas_Data(atlasIdx: Vector2i, data:String):
 func _on_button_pressed():
 	canEdit = false
 	waveStartButton.disabled = true
+	descriptionLabel.text = dayDescription
 	Generate_Path()
 	Place_Towers()
 	emit_signal("WaveStart", path)
