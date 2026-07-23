@@ -1,15 +1,38 @@
-[gd_scene load_steps=3 format=3 uid="uid://bob8knum35keg"]
+[gd_scene load_steps=6 format=3 uid="uid://bob8knum35keg"]
 
 [ext_resource type="Script" path="res://Scripts/enemy_base.gd" id="1_jf8gq"]
-[ext_resource type="Texture2D" uid="uid://bcyprjfyb2as4" path="res://icon.svg" id="2_kfbqm"]
+[ext_resource type="Texture2D" uid="uid://boltpbf6aplc" path="res://Sprites/enemy_placeholder.png" id="2_62vl5"]
+[ext_resource type="PackedScene" uid="uid://cxx4h8b3py02w" path="res://Scenes/Collision/soft_collision.tscn" id="3_kiesd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1bul1"]
+radius = 9.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r6yxe"]
+radius = 18.0278
 
 [node name="Enemy" type="CharacterBody2D"]
 script = ExtResource("1_jf8gq")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_kfbqm")
-metadata/_edit_lock_ = true
+position = Vector2(1, 1)
+scale = Vector2(0.175, 0.175)
+texture = ExtResource("2_62vl5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-metadata/_edit_lock_ = true
+[node name="EnemyCollision" parent="." instance=ExtResource("3_kiesd")]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="EnemyCollision" index="0"]
+shape = SubResource("CircleShape2D_1bul1")
+debug_color = Color(0.93849, 0.0417797, 7.70092e-07, 0.419608)
+
+[node name="TowerCollision" parent="." instance=ExtResource("3_kiesd")]
+collision_mask = 4
+
+[node name="CollisionShape2D" parent="TowerCollision" index="0"]
+shape = SubResource("CircleShape2D_r6yxe")
+
+[connection signal="DealDamage" from="TowerCollision" to="." method="_on_tower_collision_deal_damage"]
+
+[editable path="EnemyCollision"]
+[editable path="TowerCollision"]
