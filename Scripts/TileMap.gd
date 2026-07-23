@@ -2,7 +2,6 @@ extends TileMap
 
 #Code based on: https://github.com/Goldenlion5648/GodotAStarGridDemo/tree/master
 @onready var enemyScene = preload("res://Scenes/enemy_base.tscn")
-@onready var towerScene = preload("res://Scenes/tower_base.tscn")
 @onready var waveController = $"../Wave Controller"
 @onready var bloodLabel = $Blood
 
@@ -15,9 +14,6 @@ var selectedAtlasCoords:Vector2i = emptyAtlasCoords
 const main_layer = 0
 const main_source = 0
 const emptyAtlasCoords = Vector2i(2,0)
-const towerWeakAtlasCoords = Vector2i(1,1)
-const towerMedAtlasCoords = Vector2i(3,0)
-const towerStrongAtlasCoords = Vector2i(1,0)
 const tempTileCoords = Vector2i(999, 999)
 const gridRect = Rect2i(0, 0, 13, 10)
 const selectRect = Rect2i(14,4, 3,2)
@@ -25,7 +21,7 @@ const selectRect = Rect2i(14,4, 3,2)
 const dataWeight = "weight"
 const dataReplaceable = "replaceable"
 const dataCost = "cost"
-const dataHealth = "health"
+const dataTowerPath = "towerPath"
 
 signal WaveStart(path:Array[Vector2])
 
@@ -95,11 +91,9 @@ func Place_Towers():
 		#Checks if cell is in grid
 		if gridRect.has_point(cell):
 			#Spawn tower depending on cell type
-				#NOTE - currently just spawns base tower, but adjusts their health val
-			var cellType = get_cell_atlas_coords(main_layer, cell)
-			if cellType == towerWeakAtlasCoords || cellType == towerMedAtlasCoords || cellType == towerStrongAtlasCoords:
-				var tower = towerScene.instantiate()
-				tower.health = Get_Atlas_Data(cellType, dataHealth)
+			var towerPath:String = Get_Cell_Data(cell, dataTowerPath)
+			if !towerPath.is_empty():
+				var tower = load(towerPath).instantiate()
 				tower.position = map_to_local(cell)
 				add_sibling(tower)
 

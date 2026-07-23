@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dofel5q0qvqba"]
+
+[ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_7y5uq"]
+[ext_resource type="Texture2D" uid="uid://c6q4ahh0clu84" path="res://Sprites/tower_placeholder.png" id="2_3il1p"]
+
+[node name="BigShield" instance=ExtResource("1_7y5uq")]
+modulate = Color(4.42803e-06, 0.980141, 0.896482, 1)
+health = 15
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_3il1p")

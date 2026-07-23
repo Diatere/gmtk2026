@@ -1,14 +1,15 @@
 extends CharacterBody2D
 
-@export var maxSpeed = 150
-@export var acceleration = 350
-@export var friction = 300
+@export var baseMaxSpeed = 300
+@export var acceleration = 900
+@export var friction = 600
 @export var health = 5
 @export var blood = 25
-@export var damage = 25
+@export var damage = 1
 
 @onready var enemyCollision = $EnemyCollision
 @onready var towerCollision = $TowerCollision
+@onready var slowdownCollision = $SlowdownCollision
 
 var path:Array[Vector2]
 var nextCell = 0
@@ -20,6 +21,10 @@ func _ready():
 
 func _physics_process(delta):
 	if nextCell < path.size() && !path.is_empty():
+		#Check for speed penalties
+		var maxSpeed = baseMaxSpeed
+		for area in slowdownCollision.get_overlapping_areas():
+			maxSpeed *= area.Get_Slow()
 		#Move to next point
 		var direction = global_position.direction_to(path[nextCell])
 		velocity = velocity.move_toward(direction*maxSpeed, acceleration*delta)

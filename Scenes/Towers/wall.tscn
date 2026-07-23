@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cirwwi6tbqw3d"]
+
+[ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_iggru"]
+[ext_resource type="Texture2D" uid="uid://uk3eyj1to0m1" path="res://Sprites/wall_placeholder.png" id="2_uy143"]
+
+[node name="Wall" instance=ExtResource("1_iggru")]
+destructable = false
+health = 0
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_uy143")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bob8knum35keg"]
+[gd_scene load_steps=7 format=3 uid="uid://bob8knum35keg"]
 
 [ext_resource type="Script" path="res://Scripts/enemy_base.gd" id="1_jf8gq"]
 [ext_resource type="Texture2D" uid="uid://boltpbf6aplc" path="res://Sprites/enemy_placeholder.png" id="2_62vl5"]
@@ -9,6 +9,9 @@ radius = 9.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r6yxe"]
 radius = 18.0278
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r8lwj"]
+radius = 18.0
 
 [node name="Enemy" type="CharacterBody2D"]
 script = ExtResource("1_jf8gq")
@@ -31,6 +34,13 @@ collision_mask = 4
 
 [node name="CollisionShape2D" parent="TowerCollision" index="0"]
 shape = SubResource("CircleShape2D_r6yxe")
+
+[node name="SlowdownCollision" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlowdownCollision"]
+shape = SubResource("CircleShape2D_r8lwj")
 
 [connection signal="DealDamage" from="TowerCollision" to="." method="_on_tower_collision_deal_damage"]
 
