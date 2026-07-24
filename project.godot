@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 SignalBus="*res://Scenes/signal_bus.tscn"
 
+[display]
+
+window/stretch/mode="viewport"
+
 [input]
 
 mouse_left={

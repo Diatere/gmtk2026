@@ -11,15 +11,13 @@ var waveLength:int = 10
 var waveEndDelay:float = 5
 var path:Array[Vector2]
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	SignalBus.SpawnWave.connect(Spawn_Wave)
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 	progressCounter.text = str(waveTimer.time_left).pad_decimals(2)
 
+#Start wave
 func Spawn_Wave(toSpawn:Array[PackedScene]):
+	SignalBus.emit_signal("WaveStart")
 	for enemyScene in toSpawn:
 		#Spawn delay
 		spawnDelay.Start_Rand_Delay(0.2,0.4)
@@ -35,7 +33,14 @@ func Spawn_Wave(toSpawn:Array[PackedScene]):
 	waveTimer.start(waveEndDelay)
 	progressCounter.visible = true
 
-func _on_tile_map_wave_start(_path):
+#End wave
+func _on_wave_timer_timeout():
+	SignalBus.emit_signal("WaveOver")
+	waveLength += 2
+	waveEndDelay += 0.75
+
+#Loads enemies
+func _on_tile_map_load_enemies(_path):
 	#Set path + spawn position
 	path = _path
 	spawnPosition = path[0]
@@ -49,8 +54,3 @@ func _on_tile_map_wave_start(_path):
 	for n in range(waveLength):
 		wave.append(TEMPEnemyScene)
 	Spawn_Wave(wave)
-
-func _on_wave_timer_timeout():
-	SignalBus.emit_signal("WaveOver")
-	waveLength += 2
-	waveEndDelay += 0.75

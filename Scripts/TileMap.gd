@@ -1,26 +1,28 @@
 extends TileMap
 
 #Code based on: https://github.com/Goldenlion5648/GodotAStarGridDemo/tree/master
-@onready var enemyScene = preload("res://Scenes/enemy_base.tscn")
 @onready var castleScene = preload("res://Scenes/Towers/castle.tscn")
+@onready var towerDisplayScene = preload("res://Scenes/tower_selection_display.tscn")
 @onready var waveController = $"../Wave Controller"
 @onready var bloodLabel = $Blood
 @onready var descriptionLabel = $Description
 @onready var waveStartButton = $"../WaveStartButton"
 
-var blood = 1000
+var blood = 100
 var displayedBlood = blood
 var astargrid = AStarGrid2D.new()
 var path:Array[Vector2]
 var canEdit:bool = true
 var selectedAtlasCoords:Vector2i = emptyAtlasCoords
+var spawnTileCoords:Vector2i
+var castleTileCoords:Vector2i
 
 const main_layer = 0
 const main_source = 0
 const emptyAtlasCoords = Vector2i(2,0)
 const tempTileCoords = Vector2i(999, 999)
-const spawnTileCoords = Vector2i(1,1) #TODO - Change this to instead be based on tilegrid
-const castleTileCoords = Vector2i(25, 18) #TODO - Change this to instead be based on tilegrid
+const spawnTileAtlasCoords = Vector2i(1,0) #TODO - Change this to instead be based on tilegrid
+const castleTileAtlasCoords = Vector2i(3, 0) #TODO - Change this to instead be based on tilegrid
 const gridRect = Rect2i(0, 0, 27, 20)
 const selectRect = Rect2i(31,8,2,2)
 const baseDescription = "Click a tower above to select it, then click on the board to place it."
@@ -33,7 +35,7 @@ const dataTowerPath = "towerPath"
 const dataDescription = "description"
 const dataBreakAtlasCoords = "breakAtlasCoords"
 
-signal WaveStart(path:Array[Vector2])
+signal LoadEnemies(path:Array[Vector2])
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -42,12 +44,9 @@ func _ready():
 	descriptionLabel.text = baseDescription
 	#Setup stuff
 	Setup_Grid()
+	Generate_Path() #Called to get positions of castle+spawn
+	Place_Persistent_Towers()
 	Update_Blood_Label()
-	
-	#Castle persists between waves, so is placed seperataly
-	var castle = castleScene.instantiate()
-	castle.position = map_to_local(castleTileCoords)
-	add_sibling.call_deferred(castle)
 
 func _process(_delta):
 	#NOTE - bad implementation, should look for any mouse event then do thing according to button pressed
@@ -107,6 +106,22 @@ func Setup_Grid():
 	astargrid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astargrid.update()
 
+#Places towers which persist between rounds, as well as Tower displays
+func Place_Persistent_Towers():
+	#Place castle
+	var castle = castleScene.instantiate()
+	castle.position = map_to_local(castleTileCoords)
+	add_sibling.call_deferred(castle)
+	#Place tower displays
+	#Iterate through selectRect
+	for x in selectRect.size.x:
+		for y in selectRect.size.y:
+			var cell = selectRect.position + Vector2i(x, y)
+			var towerPath = Get_Cell_Data(cell, dataTowerPath)
+			var towerDisplay = towerDisplayScene.instantiate()
+			towerDisplay.Load_And_Display(map_to_local(cell), load(towerPath))
+			add_sibling.call_deferred(towerDisplay)
+
 #Calculates best path
 func Generate_Path():
 	#Clear existing path
@@ -116,6 +131,12 @@ func Generate_Path():
 		#Checks if cell is in grid
 		if gridRect.has_point(cell):
 			astargrid.set_point_weight_scale(cell, Get_Cell_Data(cell, dataWeight))
+			#Check for + place spawn/castle
+			var atlasCoords = get_cell_atlas_coords(main_layer, cell)
+			if atlasCoords == spawnTileAtlasCoords:
+				spawnTileCoords = cell
+			elif atlasCoords == castleTileAtlasCoords:
+				castleTileCoords = cell
 	#Calculate best path
 	var path_grid = astargrid.get_id_path(spawnTileCoords,castleTileCoords)
 	for cell in path_grid:
@@ -148,11 +169,12 @@ func Get_Atlas_Data(atlasIdx: Vector2i, data:String):
 
 func _on_button_pressed():
 	canEdit = false
+	visible = false
 	waveStartButton.disabled = true
 	descriptionLabel.text = dayDescription
 	Generate_Path()
 	Place_Towers()
-	emit_signal("WaveStart", path)
+	emit_signal("LoadEnemies", path)
 
 func Add_Blood(value:int):
 	blood += value
@@ -160,6 +182,7 @@ func Add_Blood(value:int):
 
 func Wave_Over():
 	canEdit = true
+	visible = true
 	waveStartButton.disabled = false
 	Break_Towers()
 
