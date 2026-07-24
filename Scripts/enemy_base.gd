@@ -55,6 +55,7 @@ func Set_Path(_path):
 
 #Small random delay to death time
 func On_Wave_Clear():
+	SignalBus.emit_signal("AddBlood", blood)
 	#Freeze the enemy before the death delay
 	friction=acceleration*1.2
 	damage = 0
@@ -65,7 +66,6 @@ func Die():
 	queue_free()
 
 func _on_rand_delay_timeout():
-	SignalBus.emit_signal("AddBlood", blood)
 	Die()
 
 func _on_tower_collision_deal_damage(area):

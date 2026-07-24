@@ -1,5 +1,7 @@
 extends TileMap
 
+#I don't know why I put the main logic is in the tilemap and not the main node   : |
+
 #Code based on: https://github.com/Goldenlion5648/GodotAStarGridDemo/tree/master
 @onready var castleScene = preload("res://Scenes/Towers/castle.tscn")
 @onready var towerDisplayScene = preload("res://Scenes/tower_selection_display.tscn")
@@ -7,8 +9,12 @@ extends TileMap
 @onready var bloodLabel = $Blood
 @onready var descriptionLabel = $Description
 @onready var waveStartButton = $"../WaveStartButton"
+@onready var undoButton = $"../UndoButton"
+@onready var mouseDisplay = $MouseDisplay
+@onready var timer = $Timer
 
 var blood = 100
+var storeBlood = blood
 var displayedBlood = blood
 var astargrid = AStarGrid2D.new()
 var path:Array[Vector2]
@@ -17,8 +23,9 @@ var selectedAtlasCoords:Vector2i = emptyAtlasCoords
 var spawnTileCoords:Vector2i
 var castleTileCoords:Vector2i
 
-const main_layer = 0
-const main_source = 0
+const main_layer = 0 #rename
+const storeLayer = 1
+const main_source = 0 #rename
 const emptyAtlasCoords = Vector2i(2,0)
 const tempTileCoords = Vector2i(999, 999)
 const spawnTileAtlasCoords = Vector2i(1,0) #TODO - Change this to instead be based on tilegrid
@@ -27,6 +34,7 @@ const gridRect = Rect2i(0, 0, 27, 20)
 const selectRect = Rect2i(31,8,2,2)
 const baseDescription = "Click a tower above to select it, then click on the board to place it."
 const dayDescription = "Survive until night!"
+const towerOffset:Vector2 = Vector2(2, 0) #Offset applied to all towers to better align them with tilemap
 
 const dataWeight = "weight"
 const dataReplaceable = "replaceable"
@@ -43,10 +51,12 @@ func _ready():
 	SignalBus.WaveOver.connect(Wave_Over)
 	descriptionLabel.text = baseDescription
 	#Setup stuff
+	Store_Grid()
 	Setup_Grid()
 	Generate_Path() #Called to get positions of castle+spawn
 	Place_Persistent_Towers()
 	Update_Blood_Label()
+	Update_Undo_Button()
 
 func _process(_delta):
 	#NOTE - bad implementation, should look for any mouse event then do thing according to button pressed
@@ -84,9 +94,12 @@ func Handle_Cell_Click(coordinates:Vector2i, newCell:Vector2i):
 		if Get_Cell_Data(coordinates, dataReplaceable) && blood >= Get_Atlas_Data(newCell, dataCost):
 			Calculate_Blood(coordinates, newCell)
 			set_cell(main_layer, coordinates, main_source, newCell)
+			Update_Undo_Button()
 	#Check if point clicked is within the selection area
 	elif selectRect.has_point(coordinates):
 		selectedAtlasCoords = oldCell
+		#Update mouse display
+		mouseDisplay.Load_And_Display(load(Get_Atlas_Data(oldCell, dataTowerPath)))
 
 #Returns the cost of the new cell - the refund from the old cell
 #Also updates the label
@@ -110,7 +123,7 @@ func Setup_Grid():
 func Place_Persistent_Towers():
 	#Place castle
 	var castle = castleScene.instantiate()
-	castle.position = map_to_local(castleTileCoords)
+	castle.position = M2L_Offset(castleTileCoords)
 	add_sibling.call_deferred(castle)
 	#Place tower displays
 	#Iterate through selectRect
@@ -119,7 +132,7 @@ func Place_Persistent_Towers():
 			var cell = selectRect.position + Vector2i(x, y)
 			var towerPath = Get_Cell_Data(cell, dataTowerPath)
 			var towerDisplay = towerDisplayScene.instantiate()
-			towerDisplay.Load_And_Display(map_to_local(cell), load(towerPath))
+			towerDisplay.Load_And_Display(load(towerPath), M2L_Offset(cell))
 			add_sibling.call_deferred(towerDisplay)
 
 #Calculates best path
@@ -140,7 +153,7 @@ func Generate_Path():
 	#Calculate best path
 	var path_grid = astargrid.get_id_path(spawnTileCoords,castleTileCoords)
 	for cell in path_grid:
-		path.append(to_global(map_to_local(cell)))
+		path.append(to_global(M2L_Offset(cell)))
 
 #Places appropriate towers on each tile
 func Place_Towers():
@@ -151,7 +164,7 @@ func Place_Towers():
 			var towerPath:String = Get_Cell_Data(cell, dataTowerPath)
 			if !towerPath.is_empty():
 				var tower = load(towerPath).instantiate()
-				tower.position = map_to_local(cell)
+				tower.position = M2L_Offset(cell)
 				add_sibling(tower)
 
 #Gets specified custom data from cell on the grid
@@ -167,9 +180,11 @@ func Get_Atlas_Data(atlasIdx: Vector2i, data:String):
 	erase_cell(main_layer, tempTileCoords)
 	return cellData
 
+#Wave start button
 func _on_button_pressed():
 	canEdit = false
 	visible = false
+	undoButton.visible = false
 	waveStartButton.disabled = true
 	descriptionLabel.text = dayDescription
 	Generate_Path()
@@ -183,8 +198,20 @@ func Add_Blood(value:int):
 func Wave_Over():
 	canEdit = true
 	visible = true
+	undoButton.visible = true
 	waveStartButton.disabled = false
+	#Break towers and store gridstate
 	Break_Towers()
+	Store_Grid()
+	Update_Undo_Button()
+	#Reset selected towers
+	selectedAtlasCoords = emptyAtlasCoords
+	mouseDisplay.sprite.texture = null
+	#Tiny delay before updating stored blood to ensure enemies die first
+		#NOTE - Ugly
+	timer.start()
+	await timer.timeout
+	storeBlood = blood
 
 #Sets towers to their broken state
 func Break_Towers():
@@ -195,3 +222,41 @@ func Break_Towers():
 			var brokenAtlasCoords:Vector2i = Get_Cell_Data(cell, dataBreakAtlasCoords)
 			if !brokenAtlasCoords == Vector2i.ZERO: #MAGIC NUMBER - just because zero is default doesn't make this ok!!
 				set_cell(main_layer, cell, main_source, brokenAtlasCoords)
+
+#Copies the grid from the main layer to the storage layer
+func Store_Grid():
+	for cell in get_used_cells(main_layer):
+		#Checks if cell is in grid
+		if gridRect.has_point(cell):
+			set_cell(storeLayer, cell, main_source, get_cell_atlas_coords(main_layer, cell))
+
+#map_to_local with a slight offset applied
+func M2L_Offset(cell:Vector2i) -> Vector2:
+	return map_to_local(cell) + towerOffset
+
+#Undo all actions from the current placement phase
+func _on_undo_button_pressed():
+	#Reset blood
+	blood = storeBlood
+	Update_Blood_Label()
+	#Reset towers
+	for cell in get_used_cells(storeLayer):
+		set_cell(main_layer, cell, main_source, get_cell_atlas_coords(storeLayer, cell))
+
+#Enables/disables undo button (see Does_Grid_Match_Storage() below)
+func Update_Undo_Button():
+	print("Updating")
+	undoButton.disabled = Does_Grid_Match_Storage()
+
+#Returns whether or not the grid matches the stored grid
+func Does_Grid_Match_Storage() -> bool:
+	#Iterate over grid
+	for cell in get_used_cells(main_layer):
+		#Only check cells in the grid
+		if gridRect.has_point(cell):
+			#Check for match
+				if get_cell_atlas_coords(main_layer, cell) != get_cell_atlas_coords(storeLayer, cell):
+					#Return false if any cell doesn't match
+					return false
+	#Return true if all cells match
+	return true
