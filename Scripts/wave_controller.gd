@@ -12,7 +12,7 @@ var path:Array[Vector2]
 
 var waveCount = 1
 var waveLength:int = 10 #NUmber of enemies spawned
-var waveEndDelay:float = 50
+var waveEndDelay:float = 5
 var speedScale:float = 1
 var damageScale:float = 1
 

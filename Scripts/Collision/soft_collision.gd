@@ -1,6 +1,9 @@
 extends Area2D
 
-const bumpMult = 100 #Stops every other bump value from being absurdly big NOTE: Should be the same as enemy.finalSpeedMult
+@export var bumpPower = 1
+@export var bumpRand:float = 0.25
+
+const bumpMult = 500 #Stops every other bump value from being absurdly big
 
 signal DealDamage(area:Area2D)
 
@@ -19,8 +22,8 @@ func Get_Push_Vector():
 		pushVector = pushVector.normalized()*area.bumpPower*bumpMult
 		#Apply slight randomisation
 		var rng = RandomNumberGenerator.new()
-		pushVector.x *= rng.randf_range(0.85, 1.15)
-		pushVector.y *= rng.randf_range(0.85, 1.15)
+		pushVector.x *= rng.randf_range(1-bumpRand, 1+bumpRand)
+		pushVector.y *= rng.randf_range(1-bumpRand, 1+bumpRand)
 	return pushVector
 
 func Get_Damage(area:Area2D):

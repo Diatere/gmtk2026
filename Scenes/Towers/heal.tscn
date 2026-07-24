@@ -14,7 +14,7 @@ radius = 63.0714
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("2_o3pq0")
-healStrength = 20
+healStrength = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aura" index="0"]
 shape = SubResource("CircleShape2D_2go3k")
@@ -26,6 +26,7 @@ scale = Vector2(0.488281, 0.488281)
 texture = ExtResource("2_wlfsw")
 
 [node name="HealTimer" type="Timer" parent="Aura" index="2"]
+wait_time = 0.25
 autostart = true
 
 [node name="Sprite2D" parent="." index="2"]
