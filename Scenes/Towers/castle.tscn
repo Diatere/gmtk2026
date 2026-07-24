@@ -5,7 +5,9 @@
 
 [node name="Castle" instance=ExtResource("1_p7xy5")]
 persistent = true
-maxHealth = 150
+maxHealPercent = 0.1
+maxHealth = 1500
+healMult = 0.2
 bumpPower = 7
 
 [node name="Sprite2D" parent="." index="1"]

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c6q4ahh0clu84" path="res://Sprites/tower_placeholder.png" id="2_hjyq7"]
 
 [node name="SmallShield" instance=ExtResource("1_jntcr")]
-maxHealth = 3
+maxHealth = 35
 bumpPower = 2
 
 [node name="Sprite2D" parent="." index="1"]

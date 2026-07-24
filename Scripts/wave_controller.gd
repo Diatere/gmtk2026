@@ -5,11 +5,19 @@ extends Node2D
 @onready var waveTimer = $WaveTimer
 @onready var progressBar = $ProgressBar
 @onready var progressCounter = $ProgressCounter
+@onready var waveCounterLabel = $"Wave counter"
 
 var spawnPosition = Vector2.ZERO
-var waveLength:int = 10
-var waveEndDelay:float = 5
 var path:Array[Vector2]
+
+var waveCount = 1
+var waveLength:int = 10 #NUmber of enemies spawned
+var waveEndDelay:float = 50
+var speedScale:float = 1
+var damageScale:float = 1
+
+func _ready():
+	Update_Wave_Label(true)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
@@ -18,6 +26,7 @@ func _process(_delta):
 #Start wave
 func Spawn_Wave(toSpawn:Array[PackedScene]):
 	SignalBus.emit_signal("WaveStart")
+	Update_Wave_Label(false)
 	for enemyScene in toSpawn:
 		#Spawn delay
 		spawnDelay.Start_Rand_Delay(0.2,0.4)
@@ -26,6 +35,7 @@ func Spawn_Wave(toSpawn:Array[PackedScene]):
 		var enemy:Node = enemyScene.instantiate()
 		add_sibling.call_deferred(enemy)
 		enemy.Set_Path(path)
+		enemy.Scale_Stats(speedScale, damageScale)
 		enemy.position = spawnPosition
 		#Increment progress bar
 		progressBar.value += 1
@@ -35,9 +45,10 @@ func Spawn_Wave(toSpawn:Array[PackedScene]):
 
 #End wave
 func _on_wave_timer_timeout():
-	SignalBus.emit_signal("WaveOver")
-	waveLength += 2
-	waveEndDelay += 0.75
+	waveCount+=1
+	SignalBus.emit_signal("WaveOver", waveCount)
+	Update_Wave_Label(true)
+	Scale_Wave()
 
 #Loads enemies
 func _on_tile_map_load_enemies(_path):
@@ -54,3 +65,23 @@ func _on_tile_map_load_enemies(_path):
 	for n in range(waveLength):
 		wave.append(TEMPEnemyScene)
 	Spawn_Wave(wave)
+
+#Increases enemy stats based on wave
+func Scale_Wave():
+	waveLength += 1
+	match waveCount%3:
+		0:
+			waveEndDelay += 1
+		1:
+			damageScale += 0.1
+		2:
+			speedScale += 0.1
+
+#Change text on the wave label
+func Update_Wave_Label(isNight:bool):
+	var timeString:String
+	if isNight:
+		timeString = "Night "
+	else:
+		timeString = "Day "
+	waveCounterLabel.text = timeString + str(waveCount)

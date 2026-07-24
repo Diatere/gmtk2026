@@ -7,7 +7,7 @@ extends CharacterBody2D
 @export var bumpPower = 5 #TODO - enemy collision seems to be broken
 @export var health = 5
 @export var blood = 5
-@export var damage = 1
+@export var damage = 10
 
 @onready var towerCollision = $TowerCollision
 @onready var slowdownCollision = $SlowdownCollision
@@ -20,6 +20,7 @@ const finalSpeedMult = 100 #Stops every other speed value from being absurdly bi
 var path:Array[Vector2]
 var nextCell = 0
 var moveVelocity:Vector2 = Vector2.ZERO
+var speedScaling = 1
 
 func _ready():
 	SignalBus.WaveOver.connect(On_Wave_Clear)
@@ -47,14 +48,18 @@ func _physics_process(delta):
 		#Caps speed penalty
 		penaltyMult = max(penaltyMult, minPenaltyMult)
 		#Apply  speed multipliers
-		velocity = moveVelocity*finalSpeedMult*penaltyMult
+		velocity = moveVelocity*finalSpeedMult*penaltyMult*speedScaling
 		move_and_slide()
 
 func Set_Path(_path):
 	path = _path
 
+func Scale_Stats(speedMult:float, damageMult:float):
+	damage*=damageMult
+	speedScaling*=speedMult
+
 #Small random delay to death time
-func On_Wave_Clear():
+func On_Wave_Clear(_ignore):
 	SignalBus.emit_signal("AddBlood", blood)
 	#Freeze the enemy before the death delay
 	friction=acceleration*1.2

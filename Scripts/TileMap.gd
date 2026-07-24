@@ -5,7 +5,6 @@ extends TileMap
 #Code based on: https://github.com/Goldenlion5648/GodotAStarGridDemo/tree/master
 @onready var castleScene = preload("res://Scenes/Towers/castle.tscn")
 @onready var towerDisplayScene = preload("res://Scenes/tower_selection_display.tscn")
-@onready var waveController = $"../Wave Controller"
 @onready var bloodLabel = $Blood
 @onready var descriptionLabel = $Description
 @onready var waveStartButton = $"../WaveStartButton"
@@ -79,6 +78,10 @@ func _process(_delta):
 		if abs(diff) < 5:
 			displayedBlood += diff
 		Update_Blood_Label()
+	
+	#DEBUG!!! REMEMBER TO DELETE
+	if Input.is_action_pressed("ui_accept"):
+		blood+=1000
 
 func Set_Description(atlasIdx:Vector2i):
 	descriptionLabel.text = "Cost: " + str(Get_Atlas_Data(atlasIdx, dataCost)) + "\n" + str(Get_Atlas_Data(atlasIdx, dataDescription))
@@ -89,7 +92,7 @@ func Set_Description(atlasIdx:Vector2i):
 func Handle_Cell_Click(coordinates:Vector2i, newCell:Vector2i):
 	#Check if point clicked is within the grid + a different cell
 	var oldCell = get_cell_atlas_coords(main_layer, coordinates)
-	if gridRect.has_point(coordinates) && oldCell != newCell:
+	if gridRect.has_point(coordinates) && !Check_Cell_Match(oldCell, newCell):
 		#Check if cell can be replaced + afforded
 		if Get_Cell_Data(coordinates, dataReplaceable) && blood >= Get_Atlas_Data(newCell, dataCost):
 			Calculate_Blood(coordinates, newCell)
@@ -100,6 +103,15 @@ func Handle_Cell_Click(coordinates:Vector2i, newCell:Vector2i):
 		selectedAtlasCoords = oldCell
 		#Update mouse display
 		mouseDisplay.Load_And_Display(load(Get_Atlas_Data(oldCell, dataTowerPath)))
+
+#Checks if all cells  the same, including broken versions of towers
+func Check_Cell_Match(oldCell:Vector2i, newCell:Vector2i):
+	if newCell == oldCell:
+		return true
+	elif Get_Atlas_Data(newCell, dataBreakAtlasCoords) == oldCell:
+		return true
+	else:
+		return false
 
 #Returns the cost of the new cell - the refund from the old cell
 #Also updates the label
@@ -195,7 +207,7 @@ func Add_Blood(value:int):
 	blood += value
 	Update_Blood_Label()
 
-func Wave_Over():
+func Wave_Over(_ignore):
 	canEdit = true
 	visible = true
 	undoButton.visible = true
@@ -260,3 +272,5 @@ func Does_Grid_Match_Storage() -> bool:
 					return false
 	#Return true if all cells match
 	return true
+
+

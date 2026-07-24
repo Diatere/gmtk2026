@@ -5,7 +5,8 @@
 
 [node name="BigShield" instance=ExtResource("1_7y5uq")]
 modulate = Color(4.42803e-06, 0.980141, 0.896482, 1)
-maxHealth = 15
+maxHealth = 300
+healMult = 2.0
 bumpPower = 5
 
 [node name="Sprite2D" parent="." index="1"]
