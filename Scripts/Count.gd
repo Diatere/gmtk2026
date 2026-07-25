@@ -36,4 +36,4 @@ func _on_tile_map_enemy_positions(positions):
 	Harvest()
 
 func _on_enemy_collision_body_entered(body):
-	body.Harvest()
+	body.Die()

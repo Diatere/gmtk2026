@@ -96,14 +96,10 @@ func Scale_Stats(speedMult:float, damageMult:float, healthMult:float):
 
 #Small random delay to death time
 func On_Wave_Clear(_ignore):
-	#Freeze the enemy
+	#Freeze the enemy & add blood
+	SignalBus.emit_signal("AddBlood", blood)
 	friction=acceleration*1.5
 	damage = 0
-
-#Called when count gets them
-func Harvest():
-	SignalBus.emit_signal("AddBlood", blood)
-	Die()
 
 func Hit(dmg:int):
 	health-=dmg

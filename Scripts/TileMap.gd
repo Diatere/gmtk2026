@@ -22,10 +22,10 @@ var canEdit:bool = true
 var selectedAtlasCoords:Vector2i = emptyAtlasCoords
 var spawnTileCoords:Vector2i
 var castleTileCoords:Vector2i
+var main_layer:int = 0
 
-const main_layer = 0 #rename
-const storeLayer = 1
-const main_source = 2 #rename
+const shopLayer = 0
+const main_source = 2
 const emptyAtlasCoords = Vector2i(1,1)
 const tempTileCoords = Vector2i(999, 999)
 const spawnTileAtlasCoords = Vector2i(3,7)
@@ -55,6 +55,7 @@ func _ready():
 	SignalBus.WaveOver.connect(Wave_Over)
 	descriptionLabel.text = baseDescription
 	#Setup stuff
+	Set_Level()
 	Store_Grid()
 	Setup_Grid()
 	Generate_Path() #Called to get positions of castle+spawn
@@ -62,13 +63,22 @@ func _ready():
 	Update_Blood_Label()
 	Update_Undo_Button()
 
+func Set_Level():
+	#Set chosen level as main layer
+	main_layer = Global.Level
+	#Disable all other level layers
+	var toKeep = [main_layer, shopLayer]
+	for layer in get_layers_count():
+		if !toKeep.has(layer):
+			set_layer_enabled(layer, false)
+
 func _process(_delta):
 	#NOTE - bad implementation, should look for any mouse event then do thing according to button pressed
 	#Check for mouse input
 	if canEdit:
 		var mousePos:Vector2 = local_to_map(get_global_mouse_position())
 		if selectRect.has_point(mousePos):
-			Set_Description(get_cell_atlas_coords(main_layer, mousePos))
+			Set_Description(get_cell_atlas_coords(shopLayer, mousePos))
 		elif descriptionLabel.text != baseDescription:
 			descriptionLabel.text = baseDescription
 		if Input.is_action_pressed("mouse_left"):
@@ -108,7 +118,7 @@ func Handle_Cell_Click(coordinates:Vector2i, newCell:Vector2i):
 		selectionBox.visible = true
 		selectionBox.position = M2L_Offset(coordinates)
 		#Set selected tower
-		selectedAtlasCoords = get_cell_atlas_coords(main_layer, coordinates)
+		selectedAtlasCoords = get_cell_atlas_coords(shopLayer, coordinates)
 
 
 
@@ -142,7 +152,7 @@ func Update_Blood_Label():
 #Creates the grid which is used for pathfinding
 func Setup_Grid():
 	astargrid.region = gridRect
-	astargrid.cell_size = Vector2i(64, 64) #Magic number
+	astargrid.cell_size = Vector2i(32, 32) #Magic number
 	astargrid.default_compute_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN
 	astargrid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astargrid.update()
@@ -187,15 +197,15 @@ func Place_Towers():
 				add_sibling(tower)
 
 #Gets specified custom data from cell on the grid
-func Get_Cell_Data(cellIdx: Vector2i, data:String):
-	return get_cell_tile_data(main_layer, cellIdx).get_custom_data(data)
+func Get_Cell_Data(cellIdx: Vector2i, data:String, layer:int=main_layer):
+	return get_cell_tile_data(layer, cellIdx).get_custom_data(data)
 
 #Gets specified custom data from cell on the atlas
 func Get_Atlas_Data(atlasIdx: Vector2i, data:String):
 	#Create a temporary tile to be read from
 		#They're calling it the worst solution ever written
 	set_cell(main_layer, tempTileCoords, main_source, atlasIdx)
-	var cellData = Get_Cell_Data(tempTileCoords, data)
+	var cellData = Get_Cell_Data(tempTileCoords, data, main_layer)
 	erase_cell(main_layer, tempTileCoords)
 	return cellData
 
@@ -249,7 +259,7 @@ func Store_Grid():
 	for cell in get_used_cells(main_layer):
 		#Checks if cell is in grid
 		if gridRect.has_point(cell):
-			set_cell(storeLayer, cell, main_source, get_cell_atlas_coords(main_layer, cell))
+			set_cell(shopLayer, cell, main_source, get_cell_atlas_coords(main_layer, cell))
 
 #map_to_local with a slight offset applied
 func M2L_Offset(cell:Vector2i) -> Vector2:
@@ -261,8 +271,8 @@ func _on_undo_button_pressed():
 	blood = storeBlood
 	Update_Blood_Label()
 	#Reset towers
-	for cell in get_used_cells(storeLayer):
-		set_cell(main_layer, cell, main_source, get_cell_atlas_coords(storeLayer, cell))
+	for cell in get_used_cells(shopLayer):
+		set_cell(main_layer, cell, main_source, get_cell_atlas_coords(shopLayer, cell))
 
 #Enables/disables undo button (see Does_Grid_Match_Storage() below)
 func Update_Undo_Button():
@@ -276,7 +286,7 @@ func Does_Grid_Match_Storage() -> bool:
 		#Only check cells in the grid
 		if gridRect.has_point(cell):
 			#Check for match
-				if get_cell_atlas_coords(main_layer, cell) != get_cell_atlas_coords(storeLayer, cell):
+				if get_cell_atlas_coords(main_layer, cell) != get_cell_atlas_coords(shopLayer, cell):
 					#Return false if any cell doesn't match
 					return false
 	#Return true if all cells match
