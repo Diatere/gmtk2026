@@ -32,11 +32,13 @@ radius = 5.0
 height = 20.0
 
 [node name="BloodBat" instance=ExtResource("1_uayrw")]
+maxHealth = 15
 
 [node name="Sprite2D" parent="." index="3"]
 region_rect = Rect2(224, 96, 32, 32)
 
 [node name="Bat" parent="." index="4" instance=ExtResource("2_irfjf")]
+z_index = 5
 
 [node name="AnimatedSprite2D" parent="Bat" index="1"]
 sprite_frames = SubResource("SpriteFrames_5dxdx")
@@ -56,5 +58,6 @@ one_shot = true
 
 [connection signal="body_entered" from="Bat/Search" to="Bat/Search" method="_on_body_entered"]
 [connection signal="body_entered" from="Bat/BloodSteal" to="Bat/BloodSteal" method="_on_body_entered"]
+[connection signal="rest" from="Bat/BloodSteal" to="Bat" method="_on_blood_steal_rest"]
 
 [editable path="Bat"]

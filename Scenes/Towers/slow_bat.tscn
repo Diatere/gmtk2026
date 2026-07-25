@@ -9,7 +9,7 @@
 radius = 31.0161
 
 [node name="SlowBat" instance=ExtResource("1_q0mc6")]
-maxHealth = 5
+maxHealth = 15
 
 [node name="Bat" parent="." index="3" instance=ExtResource("3_4mhx8")]
 z_index = 3

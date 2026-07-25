@@ -16,7 +16,7 @@ var healCap
 var health
 
 const noHealCap:float = -1
-const destroyedSpriteRegion:Rect2 = Rect2(32, 32, 32, 32)
+const destroyedSpriteRegion:Rect2 = Rect2(224, 160, 32, 32)
 
 signal Disable
 

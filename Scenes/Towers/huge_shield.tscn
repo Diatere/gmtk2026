@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_fxlry"]
 
 [node name="HugeShield" instance=ExtResource("1_fxlry")]
-maxHealth = 500
+maxHealth = 1000
 healMult = 2.0
 bumpPower = 5
 

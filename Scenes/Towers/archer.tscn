@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c8bjwbdnxpq41" path="res://Scenes/Projectiles/arrow.tscn" id="3_bf2v4"]
 
 [node name="Archer" instance=ExtResource("1_04ebc")]
+maxHealth = 200
 
 [node name="Sprite2D" parent="." index="3"]
 region_rect = Rect2(192, 160, 32, 32)

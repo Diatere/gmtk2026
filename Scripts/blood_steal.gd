@@ -4,11 +4,14 @@ extends Area2D
 
 @export var remainingBlood = 50
 
+signal rest
+
 func Drain():
 	SignalBus.emit_signal("AddBlood", 1)
 	remainingBlood -= 1
 	if remainingBlood <= 0:
 		set_deferred("monitoring", false)
+		emit_signal("rest")
 	timer.start(0.05)
 
 func _on_body_entered(_body):

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brkqvvapa62he"
-path="res://.godot/imported/theditherslopsituationiscrazy.png-148382cafd8bf4e161e89381a0c89e6e.ctex"
+uid="uid://b75ucwkj8yysl"
+path="res://.godot/imported/ditherslop_final.png-925ffd523739fa95883474cfc6f04cb4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/theditherslopsituationiscrazy.png"
-dest_files=["res://.godot/imported/theditherslopsituationiscrazy.png-148382cafd8bf4e161e89381a0c89e6e.ctex"]
+source_file="res://Sprites/ditherslop_final.png"
+dest_files=["res://.godot/imported/ditherslop_final.png-925ffd523739fa95883474cfc6f04cb4.ctex"]
 
 [params]
 

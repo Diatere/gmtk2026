@@ -5,9 +5,9 @@ extends CharacterBody2D
 @export var acceleration = 300
 @export var friction = 290
 @export var riverPenalty:float = 0.5
-@export var health = 5
+@export var health:float = 5
 @export var blood = 5
-@export var damage = 10
+@export var damage:float = 10
 @export var spawnBoost:float = 3
 @export var randRange:float = 0.3
 
@@ -25,7 +25,7 @@ const spriteSize = 4
 var path:Array[Vector2]
 var nextCell = 0
 var moveVelocity:Vector2 = Vector2.ZERO
-var speedScaling = 1
+var speedScaling:float = 1
 var speedPenalty:float = 0
 
 func _ready():
@@ -75,8 +75,9 @@ func _physics_process(delta):
 		#Reduce speed penalty when relevant
 		if speedPenalty > localMaxPenalty:
 			speedPenalty = max(0, speedPenalty-max(speedPenalty/100, maxPenalty/1000))
-		#Apply speed multipliers
+		#Apply speed multipliers (including sprite change)
 		velocity = (moveVelocity*(1-speedPenalty) + collisionVelocity) *finalSpeedMult * speedScaling
+		modulate = Color(1-speedPenalty, 1-speedPenalty, 1)
 		#Check for river speed penalty
 		if riverCollision.get_overlapping_areas().size() > 0:
 			velocity *= riverPenalty 
@@ -88,9 +89,10 @@ func _physics_process(delta):
 func Set_Path(_path):
 	path = _path
 
-func Scale_Stats(speedMult:float, damageMult:float):
+func Scale_Stats(speedMult:float, damageMult:float, healthMult:float):
 	damage*=damageMult
 	speedScaling*=speedMult
+	health*=healthMult
 
 #Small random delay to death time
 func On_Wave_Clear(_ignore):
