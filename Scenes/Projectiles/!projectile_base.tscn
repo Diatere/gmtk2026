@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://drh0ll3feh5xe"]
+
+[ext_resource type="Script" path="res://Scripts/Projectiles/!projectile_base.gd" id="1_acfty"]
+
+[node name="ProjectileBase" type="CharacterBody2D"]
+script = ExtResource("1_acfty")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="EnemyCollision" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyCollision"]
