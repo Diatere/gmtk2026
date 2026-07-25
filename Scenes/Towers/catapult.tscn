@@ -18,6 +18,7 @@ projectile = ExtResource("3_83pak")
 
 [node name="fireSprite" type="Sprite2D" parent="." index="5"]
 visible = false
+z_index = 1
 texture = ExtResource("4_10b1t")
 region_enabled = true
 region_rect = Rect2(224, 192, 32, 32)

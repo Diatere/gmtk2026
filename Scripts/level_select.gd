@@ -7,6 +7,7 @@ func _ready():
 	pass # Replace with function body.
 
 func Start():
+	MenuMusic.stop()
 	get_tree().change_scene_to_file(gameScene)
 
 func _on_button_pressed():

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://Scripts/Projectiles/!projectile_base.gd" id="1_acfty"]
 
 [node name="ProjectileBase" type="CharacterBody2D"]
+z_index = 2
 scale = Vector2(2, 2)
 script = ExtResource("1_acfty")
 

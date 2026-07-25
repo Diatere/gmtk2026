@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b6ojsysdiqe86" path="res://Sprites/true_ditherslop.png" id="2_pd26s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vyx5f"]
-size = Vector2(29.75, 30)
+size = Vector2(32, 32)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ul7ou"]
 

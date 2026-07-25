@@ -22,6 +22,7 @@ var healthScale:float = 1
 const maxDelayBase:float = 10
 
 func _ready():
+	sunset.visible = true
 	Update_Wave_Label(true)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

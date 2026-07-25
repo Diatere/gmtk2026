@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/stems_both.mp3-da22aba637178f8303f4283b124cb9
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
