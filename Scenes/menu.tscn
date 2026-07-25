@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://nugxuepsd2gy" path="res://Scenes/menu_button.tscn" id="1_jmxl5"]
 [ext_resource type="Script" path="res://Scripts/menu.gd" id="1_yg2lf"]
-[ext_resource type="Texture2D" uid="uid://dbw26a0w06xgq" path="res://Sprites/instructions_placeholder.png" id="3_bji0o"]
+[ext_resource type="Texture2D" uid="uid://dbw26a0w06xgq" path="res://Sprites/Placeholders/instructions_placeholder.png" id="3_bji0o"]
 
 [sub_resource type="Gradient" id="Gradient_idx8b"]
 offsets = PackedFloat32Array(0, 0.24359, 0.621795, 0.903846)

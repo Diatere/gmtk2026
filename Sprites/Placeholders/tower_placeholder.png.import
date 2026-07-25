@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://deva6rq6paj4i"
-path="res://.godot/imported/blood_bat_placeholder.png-0adb823d12b6c0053b38b90142315f17.ctex"
+uid="uid://c6q4ahh0clu84"
+path="res://.godot/imported/tower_placeholder.png-eb4428f50e8a15a10445519350d7464e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/blood_bat_placeholder.png"
-dest_files=["res://.godot/imported/blood_bat_placeholder.png-0adb823d12b6c0053b38b90142315f17.ctex"]
+source_file="res://Sprites/Placeholders/tower_placeholder.png"
+dest_files=["res://.godot/imported/tower_placeholder.png-eb4428f50e8a15a10445519350d7464e.ctex"]
 
 [params]
 

@@ -38,8 +38,6 @@ func Display_Tower():
 
 func Wave_Start():
 	visible = false
-	print("Hi")
 
 func Wave_End(_ignore):
 	visible = true
-	print("Bye")

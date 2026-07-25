@@ -75,3 +75,7 @@ func _on_search_body_entered(body):
 		maxSpeed += chaseSpeedBoost
 		acceleration += chaseAccelBoost
 		friction += chaseFrictionBoost
+
+
+func _on_slow_bat_disable():
+	queue_free()

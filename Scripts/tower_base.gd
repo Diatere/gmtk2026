@@ -1,8 +1,9 @@
 extends Area2D
 
 @onready var hitEffectTimer = $HitEffect_Timer
-@onready var healthLabel = $HealthLabel
+@onready var healthBar = $HealthBar
 @onready var sprite = $Sprite2D
+@onready var collision = $CollisionShape2D
 
 @export var destructable = true
 @export var persistent = false
@@ -13,26 +14,31 @@ extends Area2D
 
 var healCap
 var health
-var baseColour:Color = Color(Color.WHITE) #Seems to default to white always
 
-const hitColour:Color = Color(Color.RED, 0.75)
-const healColour:Color = Color(Color.GREEN, 0.75)
 const noHealCap:float = -1
+const destroyedSpriteRegion:Rect2 = Rect2(32, 32, 32, 32)
+
+signal Disable
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	SignalBus.WaveOver.connect(Wave_Over)
 	
 	health = maxHealth
+	healthBar.max_value = maxHealth
 	Reset_Heal_Cap()
 	
 	if !destructable:
-		healthLabel.visible = false
+		healthBar.visible = false
 	else:
-		Update_Health_Label()
+		Update_Health_Bar()
 
+#Disables all functions and displays destroyed sprite
 func Die():
-	queue_free()
+	sprite.region_rect = destroyedSpriteRegion
+	healthBar.visible = false
+	collision.set_deferred("disabled", true)
+	emit_signal("Disable")
 
 #Used for hurting (or healing) towers
 	#Do negative damage to heal
@@ -44,34 +50,32 @@ func Hit(damage:int):
 			@warning_ignore("narrowing_conversion")
 			damage*=healMult
 		health-=damage
-		#Set colour & ensure health doesn't go over max (when healing)
-		if damage > 0:
-			sprite.self_modulate = hitColour
-		elif damage < 0:
+		#Ensure health doesn't go over max (when healing)
+		if damage < 0:
 			health = min(health, maxHealth, healCap)
-			sprite.self_modulate = healColour
 		#Start timer to reset colour
 		if hitEffectTimer.is_stopped():
 			hitEffectTimer.start()
 		#Die if out of health
 		if health <= 0:
 			Die()
-		#Update label
-		Update_Health_Label()
+		#Update health bar
+		Update_Health_Bar()
 
-func Update_Health_Label():
-	healthLabel.text = str(health)
+func Update_Health_Bar():
+	healthBar.value = health
 
 func _on_area_entered(area):
 	if destructable:
 		area.Get_Damage(self)
 
 func _on_hit_effect_timer_timeout():
-	sprite.self_modulate = baseColour
+	#do something
+	pass
 
 func Wave_Over(_ignore):
 	if !persistent:
-		Die()
+		queue_free()
 	else:
 		Reset_Heal_Cap()
 

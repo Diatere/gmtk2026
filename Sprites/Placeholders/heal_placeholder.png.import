@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ngcxyeapvxw8"
-path="res://.godot/imported/slow_aura_placeholder.png-61e7ed28b04f5ac7a7e95817e85fce38.ctex"
+uid="uid://bp00y6mx1641s"
+path="res://.godot/imported/heal_placeholder.png-5209d7fb3f954c23ad482d159d87b463.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/slow_aura_placeholder.png"
-dest_files=["res://.godot/imported/slow_aura_placeholder.png-61e7ed28b04f5ac7a7e95817e85fce38.ctex"]
+source_file="res://Sprites/Placeholders/heal_placeholder.png"
+dest_files=["res://.godot/imported/heal_placeholder.png-5209d7fb3f954c23ad482d159d87b463.ctex"]
 
 [params]
 

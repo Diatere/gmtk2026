@@ -4,3 +4,6 @@ extends Area2D
 
 func Get_Slow():
 	return slowMult
+
+func _on_slow_aura_disable():
+	pass # Replace with function body.

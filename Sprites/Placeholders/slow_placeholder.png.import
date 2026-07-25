@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6q4ahh0clu84"
-path="res://.godot/imported/tower_placeholder.png-0ae111ed313193f1c239c7d395548fc0.ctex"
+uid="uid://b14n5kjipi4ga"
+path="res://.godot/imported/slow_placeholder.png-b9358a3b9d5c3ffb01b1615bcdced520.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/tower_placeholder.png"
-dest_files=["res://.godot/imported/tower_placeholder.png-0ae111ed313193f1c239c7d395548fc0.ctex"]
+source_file="res://Sprites/Placeholders/slow_placeholder.png"
+dest_files=["res://.godot/imported/slow_placeholder.png-b9358a3b9d5c3ffb01b1615bcdced520.ctex"]
 
 [params]
 

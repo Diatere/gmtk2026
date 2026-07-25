@@ -1,7 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://cirwwi6tbqw3d"]
+[gd_scene load_steps=3 format=3 uid="uid://cirwwi6tbqw3d"]
 
 [ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_iggru"]
-[ext_resource type="Texture2D" uid="uid://uk3eyj1to0m1" path="res://Sprites/wall_placeholder.png" id="2_uy143"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_muj7y"]
 size = Vector2(30, 30)
@@ -10,8 +9,8 @@ size = Vector2(30, 30)
 destructable = false
 maxHealth = 0
 
-[node name="Sprite2D" parent="." index="1"]
-texture = ExtResource("2_uy143")
+[node name="Sprite2D" parent="." index="3"]
+visible = false
 
 [node name="WallCollision" type="StaticBody2D" parent="." index="4"]
 collision_layer = 256

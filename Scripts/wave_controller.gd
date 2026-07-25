@@ -26,6 +26,7 @@ func _process(_delta):
 #Start wave
 func Spawn_Wave(toSpawn:Array[PackedScene]):
 	SignalBus.emit_signal("WaveStart")
+	progressBar.visible = true
 	Update_Wave_Label(false)
 	for enemyScene in toSpawn:
 		#Spawn delay
@@ -47,6 +48,7 @@ func Spawn_Wave(toSpawn:Array[PackedScene]):
 func _on_wave_timer_timeout():
 	waveCount+=1
 	SignalBus.emit_signal("WaveOver", waveCount)
+	progressBar.visible = false
 	Update_Wave_Label(true)
 	Scale_Wave()
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp00y6mx1641s"
-path="res://.godot/imported/heal_placeholder.png-8fcc9e6bdb6e95b232ea69a4852e1c4a.ctex"
+uid="uid://deva6rq6paj4i"
+path="res://.godot/imported/blood_bat_placeholder.png-2ed8faea15542a0740786ec99f594932.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/heal_placeholder.png"
-dest_files=["res://.godot/imported/heal_placeholder.png-8fcc9e6bdb6e95b232ea69a4852e1c4a.ctex"]
+source_file="res://Sprites/Placeholders/blood_bat_placeholder.png"
+dest_files=["res://.godot/imported/blood_bat_placeholder.png-2ed8faea15542a0740786ec99f594932.ctex"]
 
 [params]
 

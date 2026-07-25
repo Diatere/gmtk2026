@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8tm7s7u52ks6"
-path="res://.godot/imported/castle_placeholder.png-79137908cec6aa04052fd11956ef6616.ctex"
+uid="uid://uk3eyj1to0m1"
+path="res://.godot/imported/wall_placeholder.png-2fb4b427602e999e7a7449acdb6ccf38.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/castle_placeholder.png"
-dest_files=["res://.godot/imported/castle_placeholder.png-79137908cec6aa04052fd11956ef6616.ctex"]
+source_file="res://Sprites/Placeholders/wall_placeholder.png"
+dest_files=["res://.godot/imported/wall_placeholder.png-2fb4b427602e999e7a7449acdb6ccf38.ctex"]
 
 [params]
 

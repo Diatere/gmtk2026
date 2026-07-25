@@ -9,8 +9,9 @@ extends TileMap
 @onready var descriptionLabel = $Description
 @onready var waveStartButton = $"../WaveStartButton"
 @onready var undoButton = $"../UndoButton"
-@onready var mouseDisplay = $MouseDisplay
+@onready var selectionBox = $SelectionBox
 @onready var timer = $Timer
+@onready var area2D = $Area2D
 
 var blood = 100
 var storeBlood = blood
@@ -24,25 +25,28 @@ var castleTileCoords:Vector2i
 
 const main_layer = 0 #rename
 const storeLayer = 1
-const main_source = 0 #rename
-const emptyAtlasCoords = Vector2i(2,0)
+const main_source = 2 #rename
+const emptyAtlasCoords = Vector2i(1,1)
 const tempTileCoords = Vector2i(999, 999)
-const spawnTileAtlasCoords = Vector2i(1,0) #TODO - Change this to instead be based on tilegrid
-const castleTileAtlasCoords = Vector2i(3, 0) #TODO - Change this to instead be based on tilegrid
-const gridRect = Rect2i(0, 0, 27, 20)
-const selectRect = Rect2i(31,8,2,2)
+const spawnTileAtlasCoords = Vector2i(3,7)
+const castleTileAtlasCoords = Vector2i(6, 0)
+const gridRect = Rect2i(0, 0, 21, 22)
+const selectRect = Rect2i(30,9,3,3)
 const baseDescription = "Click a tower above to select it, then click on the board to place it."
 const dayDescription = "Survive until night!"
 const towerOffset:Vector2 = Vector2(2, 0) #Offset applied to all towers to better align them with tilemap
+const breakOffset:Vector2i = Vector2i(2, 0) #Position of broken towers on atlas grid
+const invalidBreak:Vector2i = Vector2i(-1, -1)
 
 const dataWeight = "weight"
 const dataReplaceable = "replaceable"
 const dataCost = "cost"
 const dataTowerPath = "towerPath"
 const dataDescription = "description"
-const dataBreakAtlasCoords = "breakAtlasCoords"
+const dataBreakable = "canBreak"
 
 signal LoadEnemies(path:Array[Vector2])
+signal EnemyPositions(positions:Array[Node2D])
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -100,18 +104,30 @@ func Handle_Cell_Click(coordinates:Vector2i, newCell:Vector2i):
 			Update_Undo_Button()
 	#Check if point clicked is within the selection area
 	elif selectRect.has_point(coordinates):
-		selectedAtlasCoords = oldCell
-		#Update mouse display
-		mouseDisplay.Load_And_Display(load(Get_Atlas_Data(oldCell, dataTowerPath)))
+		#Move selection box
+		selectionBox.visible = true
+		selectionBox.position = M2L_Offset(coordinates)
+		#Set selected tower
+		selectedAtlasCoords = get_cell_atlas_coords(main_layer, coordinates)
+
+
 
 #Checks if all cells  the same, including broken versions of towers
 func Check_Cell_Match(oldCell:Vector2i, newCell:Vector2i):
 	if newCell == oldCell:
 		return true
-	elif Get_Atlas_Data(newCell, dataBreakAtlasCoords) == oldCell:
+	elif Get_Broken_Tower(newCell) == oldCell:
 		return true
 	else:
 		return false
+
+#Returns the atlas coordinates of the broken version of tower
+func Get_Broken_Tower(tower) -> Vector2i:
+	#Checks if broken tower exists
+	if Get_Cell_Data(tower, dataBreakable):
+		return get_cell_atlas_coords(main_layer, tower) + breakOffset
+	else:
+		return invalidBreak
 
 #Returns the cost of the new cell - the refund from the old cell
 #Also updates the label
@@ -137,15 +153,6 @@ func Place_Persistent_Towers():
 	var castle = castleScene.instantiate()
 	castle.position = M2L_Offset(castleTileCoords)
 	add_sibling.call_deferred(castle)
-	#Place tower displays
-	#Iterate through selectRect
-	for x in selectRect.size.x:
-		for y in selectRect.size.y:
-			var cell = selectRect.position + Vector2i(x, y)
-			var towerPath = Get_Cell_Data(cell, dataTowerPath)
-			var towerDisplay = towerDisplayScene.instantiate()
-			towerDisplay.Load_And_Display(load(towerPath), M2L_Offset(cell))
-			add_sibling.call_deferred(towerDisplay)
 
 #Calculates best path
 func Generate_Path():
@@ -195,9 +202,9 @@ func Get_Atlas_Data(atlasIdx: Vector2i, data:String):
 #Wave start button
 func _on_button_pressed():
 	canEdit = false
-	visible = false
 	undoButton.visible = false
 	waveStartButton.disabled = true
+	waveStartButton.visible = false
 	descriptionLabel.text = dayDescription
 	Generate_Path()
 	Place_Towers()
@@ -209,16 +216,18 @@ func Add_Blood(value:int):
 
 func Wave_Over(_ignore):
 	canEdit = true
-	visible = true
 	undoButton.visible = true
 	waveStartButton.disabled = false
+	waveStartButton.visible = true
+	#Emit enemy positions
+	Get_Enemy_Positions()
 	#Break towers and store gridstate
 	Break_Towers()
 	Store_Grid()
 	Update_Undo_Button()
 	#Reset selected towers
 	selectedAtlasCoords = emptyAtlasCoords
-	mouseDisplay.sprite.texture = null
+	selectionBox.visible = false
 	#Tiny delay before updating stored blood to ensure enemies die first
 		#NOTE - Ugly
 	timer.start()
@@ -231,8 +240,8 @@ func Break_Towers():
 		#Checks if cell is in grid
 		if gridRect.has_point(cell):
 			#Check if cell has index for broken state
-			var brokenAtlasCoords:Vector2i = Get_Cell_Data(cell, dataBreakAtlasCoords)
-			if !brokenAtlasCoords == Vector2i.ZERO: #MAGIC NUMBER - just because zero is default doesn't make this ok!!
+			var brokenAtlasCoords:Vector2i = Get_Broken_Tower(cell)
+			if !brokenAtlasCoords == invalidBreak: #MAGIC NUMBER - just because zero is default doesn't make this ok!!
 				set_cell(main_layer, cell, main_source, brokenAtlasCoords)
 
 #Copies the grid from the main layer to the storage layer
@@ -273,4 +282,6 @@ func Does_Grid_Match_Storage() -> bool:
 	#Return true if all cells match
 	return true
 
+func Get_Enemy_Positions():
+	emit_signal("EnemyPositions", area2D.get_overlapping_bodies())
 

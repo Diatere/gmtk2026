@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://c0y52tgnklquw"]
 
 [ext_resource type="Script" path="res://Scripts/bat.gd" id="1_xk6rr"]
-[ext_resource type="Texture2D" uid="uid://bsinu64h6e81g" path="res://Sprites/bat_placeholder.png" id="2_a7q4d"]
+[ext_resource type="Texture2D" uid="uid://bsinu64h6e81g" path="res://Sprites/Placeholders/bat_placeholder.png" id="2_a7q4d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yb83i"]
 radius = 85.5862
