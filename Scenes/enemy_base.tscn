@@ -1,14 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://bob8knum35keg"]
+[gd_scene load_steps=8 format=3 uid="uid://bob8knum35keg"]
 
 [ext_resource type="Script" path="res://Scripts/enemy_base.gd" id="1_jf8gq"]
 [ext_resource type="Texture2D" uid="uid://b3pollv5o0qrr" path="res://Sprites/townsfolk.png" id="2_txjq5"]
 [ext_resource type="PackedScene" uid="uid://cxx4h8b3py02w" path="res://Scenes/Collision/soft_collision.tscn" id="3_kiesd"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_617tf"]
-radius = 3.0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c8ei6"]
-size = Vector2(6, 12)
+size = Vector2(8, 14)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p633c"]
 radius = 3.0
@@ -32,16 +29,6 @@ scale = Vector2(3, 3)
 texture = ExtResource("2_txjq5")
 region_enabled = true
 region_rect = Rect2(0, 0, 4, 4)
-
-[node name="EnemyCollision" parent="." instance=ExtResource("3_kiesd")]
-visible = false
-collision_layer = 16
-collision_mask = 16
-
-[node name="CollisionShape2D" parent="EnemyCollision" index="0"]
-position = Vector2(-2, 4)
-shape = SubResource("CircleShape2D_617tf")
-debug_color = Color(0.750552, 0.00662515, 0.348473, 0.42)
 
 [node name="TowerCollision" parent="." instance=ExtResource("3_kiesd")]
 collision_layer = 2
@@ -74,5 +61,4 @@ shape = SubResource("CircleShape2D_bewkj")
 
 [connection signal="DealDamage" from="TowerCollision" to="." method="_on_tower_collision_deal_damage"]
 
-[editable path="EnemyCollision"]
 [editable path="TowerCollision"]

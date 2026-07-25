@@ -14,7 +14,6 @@ extends CharacterBody2D
 @onready var sprite = $Sprite2D
 @onready var towerCollision = $TowerCollision
 @onready var slowdownCollision = $SlowdownCollision
-@onready var enemyCollision = $EnemyCollision
 @onready var riverCollision = $RiverCollision
 
 const finalSpeedMult = 10 #Stops every other speed value from being absurdly big
@@ -37,7 +36,7 @@ func _ready():
 	#Randomise stats
 	maxSpeed *= rng.randf_range(1, 1+randRange)
 	acceleration *= rng.randf_range(1, 1+randRange/2)
-	scale *= rng.randf_range(1, 1+randRange)
+	sprite.scale *= rng.randf_range(1, 1+randRange)
 	#Randomise initial velocity + position
 	moveVelocity = Vector2(rng.randf_range(-randRange*100, randRange*100), rng.randf_range(-randRange*100, randRange*100))
 	global_position += Vector2(rng.randf_range(-randRange*10, randRange*10), rng.randf_range(-randRange*10, randRange*10))
@@ -52,11 +51,8 @@ func _physics_process(delta):
 		#Check if next point is reached (stops incrementing once final cell is reached)
 		if position.distance_to(path[nextCell]) < 25 && nextCell < path.size()-1: #Magic number
 				nextCell+=1
-		#Check enemy collision
-		var collisionVelocity = Vector2.ZERO
-		if enemyCollision.Is_Colliding():
-			collisionVelocity += enemyCollision.Get_Push_Vector()*delta
 		#Check tower collision
+		var collisionVelocity = Vector2.ZERO
 		if towerCollision.Is_Colliding():
 			collisionVelocity += towerCollision.Get_Push_Vector()*delta
 		#Friction
