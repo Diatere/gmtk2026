@@ -44,6 +44,7 @@ const dataCost = "cost"
 const dataTowerPath = "towerPath"
 const dataDescription = "description"
 const dataBreakable = "canBreak"
+const dataName = "name"
 
 signal LoadEnemies(path:Array[Vector2])
 signal EnemyPositions(positions:Array[Node2D])
@@ -88,8 +89,7 @@ func _process(_delta):
 		blood+=1000
 
 func Set_Description(atlasIdx:Vector2i):
-	descriptionLabel.text = "Cost: " + str(Get_Atlas_Data(atlasIdx, dataCost)) + "\n" + str(Get_Atlas_Data(atlasIdx, dataDescription))
-	#descriptionLabel.text = Get_Cell_Data(local_to_map(mousePos), dataDescription)
+	descriptionLabel.text = str(Get_Atlas_Data(atlasIdx, dataName)) +"\nCost: " + str(Get_Atlas_Data(atlasIdx, dataCost)) + "\n\n" + str(Get_Atlas_Data(atlasIdx, dataDescription))
 
 #Sets the cell at the given coordinates, if that cell is allowed to be overwritten
 #Also changes the seletected cell if that rect is clicked
