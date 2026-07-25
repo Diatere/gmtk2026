@@ -5,19 +5,21 @@
 [ext_resource type="PackedScene" uid="uid://cxx4h8b3py02w" path="res://Scenes/Collision/soft_collision.tscn" id="3_kiesd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_617tf"]
-radius = 8.0
+radius = 3.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r6yxe"]
-radius = 8.0
+radius = 3.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_r8lwj"]
-radius = 8.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p633c"]
+radius = 3.0
+height = 14.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_dyadm"]
-radius = 12.0416
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aecye"]
+radius = 3.0
+height = 14.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bewkj"]
-radius = 8.0
+radius = 3.0
 
 [node name="Enemy" type="CharacterBody2D"]
 z_index = 2
@@ -37,15 +39,16 @@ collision_layer = 16
 collision_mask = 16
 
 [node name="CollisionShape2D" parent="EnemyCollision" index="0"]
+position = Vector2(-2, 4)
 shape = SubResource("CircleShape2D_617tf")
 debug_color = Color(0.750552, 0.00662515, 0.348473, 0.42)
 
 [node name="TowerCollision" parent="." instance=ExtResource("3_kiesd")]
-visible = false
 collision_layer = 2
 collision_mask = 4
 
 [node name="CollisionShape2D" parent="TowerCollision" index="0"]
+position = Vector2(-2, 4)
 shape = SubResource("CircleShape2D_r6yxe")
 
 [node name="SlowdownCollision" type="Area2D" parent="."]
@@ -54,18 +57,19 @@ collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SlowdownCollision"]
-shape = SubResource("CircleShape2D_r8lwj")
+position = Vector2(-2, 1)
+shape = SubResource("CapsuleShape2D_p633c")
 
 [node name="BatCollision" type="CollisionShape2D" parent="."]
-visible = false
-shape = SubResource("CircleShape2D_dyadm")
+position = Vector2(-2, 0)
+shape = SubResource("CapsuleShape2D_aecye")
 
 [node name="RiverCollision" type="Area2D" parent="."]
-visible = false
 collision_layer = 0
 collision_mask = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RiverCollision"]
+position = Vector2(-2, 4)
 shape = SubResource("CircleShape2D_bewkj")
 
 [connection signal="DealDamage" from="TowerCollision" to="." method="_on_tower_collision_deal_damage"]

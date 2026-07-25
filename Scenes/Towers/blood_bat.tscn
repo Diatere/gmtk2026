@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://dsnn1okfbycuw"]
+
+[ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_uayrw"]
+[ext_resource type="PackedScene" uid="uid://c0y52tgnklquw" path="res://Scenes/bat.tscn" id="2_irfjf"]
+[ext_resource type="Script" path="res://Scripts/blood_steal.gd" id="3_bfyxd"]
+[ext_resource type="Texture2D" uid="uid://1sm5ui5k4wmw" path="res://Sprites/bat.png" id="3_govww"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bjkl"]
+atlas = ExtResource("3_govww")
+region = Rect2(0, 4, 5, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km007"]
+atlas = ExtResource("3_govww")
+region = Rect2(5, 4, 5, 4)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5dxdx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bjkl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_km007")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hxyhc"]
+radius = 5.0
+height = 20.0
+
+[node name="BloodBat" instance=ExtResource("1_uayrw")]
+
+[node name="Sprite2D" parent="." index="3"]
+region_rect = Rect2(224, 96, 32, 32)
+
+[node name="Bat" parent="." index="4" instance=ExtResource("2_irfjf")]
+
+[node name="AnimatedSprite2D" parent="Bat" index="1"]
+sprite_frames = SubResource("SpriteFrames_5dxdx")
+frame_progress = 0.0
+
+[node name="BloodSteal" type="Area2D" parent="Bat" index="2"]
+collision_layer = 0
+script = ExtResource("3_bfyxd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bat/BloodSteal" index="0"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_hxyhc")
+
+[node name="Timer" type="Timer" parent="Bat/BloodSteal" index="1"]
+wait_time = 0.05
+one_shot = true
+
+[connection signal="body_entered" from="Bat/Search" to="Bat/Search" method="_on_body_entered"]
+[connection signal="body_entered" from="Bat/BloodSteal" to="Bat/BloodSteal" method="_on_body_entered"]
+
+[editable path="Bat"]

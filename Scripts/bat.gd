@@ -12,6 +12,7 @@ extends CharacterBody2D
 @export var chaseFrictionBoost:float = 175
 
 @onready var searchArea = $Search
+@onready var sprite = $AnimatedSprite2D
 
 var spawnPos:Vector2
 var wanderTarget:Vector2
@@ -24,6 +25,7 @@ signal Collide
 
 func _ready():
 	spawnPos = global_position
+	sprite.play()
 	Choose_New_Wander_Target()
 
 func _physics_process(delta):

@@ -3,7 +3,7 @@ extends CharacterBody2D
 @export var speed:float = 300
 @export var damage:float = 1
 @export var pierce:float = 1
-@export var range:float = 300
+@export var lifeSpan:float = 300
 
 var moveVelocity:Vector2 = Vector2.ZERO
 
@@ -16,9 +16,9 @@ func _physics_process(delta):
 		velocity = moveVelocity*delta*speed*speedMult
 		move_and_slide()
 		#Calculate remaining range
-		range-=delta*speed
-		if range <= 0:
-			queue_free()
+		lifeSpan-=delta*speed
+		if lifeSpan <= 0:
+			Die()
 
 func Fire(start:Vector2, target:Vector2):
 	global_position = start
@@ -32,3 +32,13 @@ func normalize_target(start, end):
 	end.x -= start.x
 	end.y -= start.y
 	return end * 9999
+
+
+func _on_enemy_collision_body_entered(body):
+	body.Hit(damage)
+	pierce -= 1
+	if pierce <= 0:
+		Die()
+
+func Die():
+	queue_free()

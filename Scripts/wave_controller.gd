@@ -11,10 +11,12 @@ var spawnPosition = Vector2.ZERO
 var path:Array[Vector2]
 
 var waveCount = 1
-var waveLength:int = 10 #NUmber of enemies spawned
+var waveLength:int = 100 #NUmber of enemies spawned
 var waveEndDelay:float = 5
 var speedScale:float = 1
 var damageScale:float = 1
+
+const maxDelayBase:float = 10
 
 func _ready():
 	Update_Wave_Label(true)
@@ -28,9 +30,11 @@ func Spawn_Wave(toSpawn:Array[PackedScene]):
 	SignalBus.emit_signal("WaveStart")
 	progressBar.visible = true
 	Update_Wave_Label(false)
+	var maxDelay:float = maxDelayBase/float(toSpawn.size())
+	print(maxDelay)
 	for enemyScene in toSpawn:
 		#Spawn delay
-		spawnDelay.Start_Rand_Delay(0.2,0.4)
+		spawnDelay.Start_Rand_Delay(maxDelay/2,maxDelay)
 		await spawnDelay.timeout
 		#Add enemy
 		var enemy:Node = enemyScene.instantiate()

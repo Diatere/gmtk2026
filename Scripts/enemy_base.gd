@@ -8,7 +8,7 @@ extends CharacterBody2D
 @export var health = 5
 @export var blood = 5
 @export var damage = 10
-@export var spawnBoost:float = 5
+@export var spawnBoost:float = 3
 @export var randRange:float = 0.3
 
 @onready var sprite = $Sprite2D
@@ -38,6 +38,9 @@ func _ready():
 	maxSpeed *= rng.randf_range(1, 1+randRange)
 	acceleration *= rng.randf_range(1, 1+randRange/2)
 	scale *= rng.randf_range(1, 1+randRange)
+	#Randomise initial velocity + position
+	moveVelocity = Vector2(rng.randf_range(-randRange*100, randRange*100), rng.randf_range(-randRange*100, randRange*100))
+	global_position += Vector2(rng.randf_range(-randRange*10, randRange*10), rng.randf_range(-randRange*10, randRange*10))
 
 func _physics_process(delta):
 	if !path.is_empty():
@@ -98,6 +101,14 @@ func On_Wave_Clear(_ignore):
 #Called when count gets them
 func Harvest():
 	SignalBus.emit_signal("AddBlood", blood)
+	Die()
+
+func Hit(dmg:int):
+	health-=dmg
+	if health <= 0:
+		Die()
+
+func Die():
 	queue_free()
 
 func _on_tower_collision_deal_damage(area):

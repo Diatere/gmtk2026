@@ -8,7 +8,7 @@ var targets:Array[Node2D]
 
 const delay:float = 0.06
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if !targets.is_empty():
 		#global_position = targets[0].global_position
 		pass

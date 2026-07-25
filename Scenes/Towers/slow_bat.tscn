@@ -34,3 +34,5 @@ texture = ExtResource("5_anjnt")
 region_rect = Rect2(192, 96, 32, 32)
 
 [connection signal="Disable" from="." to="Bat" method="_on_slow_bat_disable"]
+
+[editable path="Bat"]

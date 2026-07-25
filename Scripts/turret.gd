@@ -5,6 +5,8 @@ extends Area2D
 
 @onready var timer = $Timer
 
+signal Fired
+
 func _process(_delta):
 	#If not in cooldown, search for targets
 	if timer.is_stopped() && monitoring:
@@ -18,6 +20,7 @@ func Fire(target:Vector2):
 	add_child(toFire)
 	toFire.Fire(global_position, target)
 	timer.start(cooldown)
+	emit_signal("Fired")
 
 func _on_archer_disable():
 	set_deferred("monitoring", false)
