@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxblj0pga366"
-path="res://.godot/imported/tileset_placeholder.png-ee9c6c6941d3b585f492c1db06ecb330.ctex"
+uid="uid://b6ojsysdiqe86"
+path="res://.godot/imported/true_ditherslop.png-b800672db3ea4462877eb213a6629cbb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/tileset_placeholder.png"
-dest_files=["res://.godot/imported/tileset_placeholder.png-ee9c6c6941d3b585f492c1db06ecb330.ctex"]
+source_file="res://Sprites/true_ditherslop.png"
+dest_files=["res://.godot/imported/true_ditherslop.png-b800672db3ea4462877eb213a6629cbb.ctex"]
 
 [params]
 

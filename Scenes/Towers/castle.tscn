@@ -1,7 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://xikww7ggn1xi"]
+[gd_scene load_steps=2 format=3 uid="uid://xikww7ggn1xi"]
 
 [ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_p7xy5"]
-[ext_resource type="Texture2D" uid="uid://b8tm7s7u52ks6" path="res://Sprites/castle_placeholder.png" id="2_y6rab"]
 
 [node name="Castle" instance=ExtResource("1_p7xy5")]
 persistent = true
@@ -10,5 +9,5 @@ maxHealth = 1500
 healMult = 0.2
 bumpPower = 10
 
-[node name="Sprite2D" parent="." index="1"]
-texture = ExtResource("2_y6rab")
+[node name="Sprite2D" parent="." index="3"]
+region_rect = Rect2(192, 0, 32, 32)

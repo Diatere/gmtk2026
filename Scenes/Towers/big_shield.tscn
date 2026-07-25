@@ -1,13 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://dofel5q0qvqba"]
+[gd_scene load_steps=2 format=3 uid="uid://dofel5q0qvqba"]
 
 [ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_7y5uq"]
-[ext_resource type="Texture2D" uid="uid://c6q4ahh0clu84" path="res://Sprites/tower_placeholder.png" id="2_3il1p"]
 
 [node name="BigShield" instance=ExtResource("1_7y5uq")]
-modulate = Color(4.42803e-06, 0.980141, 0.896482, 1)
-maxHealth = 300
-healMult = 2.0
-bumpPower = 5
+maxHealth = 200
+healMult = 1.5
+bumpPower = 4
 
-[node name="Sprite2D" parent="." index="1"]
-texture = ExtResource("2_3il1p")
+[node name="Sprite2D" parent="." index="3"]
+region_rect = Rect2(192, 32, 32, 32)

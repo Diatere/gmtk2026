@@ -6,6 +6,8 @@ extends Node2D
 @onready var progressBar = $ProgressBar
 @onready var progressCounter = $ProgressCounter
 @onready var waveCounterLabel = $"Wave counter"
+@onready var sunset = $"../Sunset"
+@onready var screenNotif = $"../ScreenNotif"
 
 var spawnPosition = Vector2.ZERO
 var path:Array[Vector2]
@@ -15,38 +17,56 @@ var waveLength:int = 10 #NUmber of enemies spawned
 var waveEndDelay:float = 5
 var speedScale:float = 1
 var damageScale:float = 1
+var healthScale:float = 1
+
+const maxDelayBase:float = 10
 
 func _ready():
 	Update_Wave_Label(true)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
-	progressCounter.text = str(waveTimer.time_left).pad_decimals(2)
+	#Set timer
+	var timeLeft:float = (waveTimer.time_left)
+	progressCounter.text = str(timeLeft).pad_decimals(2)
+	#Set sunset
+	if timeLeft != waveEndDelay:
+		var sunsetMod:float = timeLeft/waveEndDelay
+		sunset.modulate = Color(sunsetMod, sunsetMod, sunsetMod, 1-sunsetMod)
 
 #Start wave
 func Spawn_Wave(toSpawn:Array[PackedScene]):
+	sunset.visible = false
 	SignalBus.emit_signal("WaveStart")
+	screenNotif.DisplayMessage("Rush down!", 0.75)
+	progressBar.visible = true
 	Update_Wave_Label(false)
+	var maxDelay:float = maxDelayBase/float(toSpawn.size())
+	print(maxDelay)
 	for enemyScene in toSpawn:
 		#Spawn delay
-		spawnDelay.Start_Rand_Delay(0.2,0.4)
+		spawnDelay.Start_Rand_Delay(maxDelay/2,maxDelay)
 		await spawnDelay.timeout
 		#Add enemy
 		var enemy:Node = enemyScene.instantiate()
 		add_sibling.call_deferred(enemy)
 		enemy.Set_Path(path)
-		enemy.Scale_Stats(speedScale, damageScale)
+		enemy.Scale_Stats(speedScale, damageScale, healthScale)
 		enemy.position = spawnPosition
 		#Increment progress bar
 		progressBar.value += 1
 	#Start end of wave timer
 	waveTimer.start(waveEndDelay)
 	progressCounter.visible = true
+	sunset.modulate = Color(0,0,0,0)
+	sunset.visible = true
 
 #End wave
 func _on_wave_timer_timeout():
 	waveCount+=1
 	SignalBus.emit_signal("WaveOver", waveCount)
+	screenNotif.DisplayMessage("Sun down!", 1.5)
+	progressBar.visible = false
 	Update_Wave_Label(true)
 	Scale_Wave()
 
@@ -74,6 +94,7 @@ func Scale_Wave():
 			waveEndDelay += 1
 		1:
 			damageScale += 0.1
+			healthScale += 0.2
 		2:
 			speedScale += 0.1
 

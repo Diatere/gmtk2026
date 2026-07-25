@@ -1,10 +1,32 @@
-[gd_scene load_steps=4 format=3 uid="uid://c0y52tgnklquw"]
+[gd_scene load_steps=7 format=3 uid="uid://c0y52tgnklquw"]
 
 [ext_resource type="Script" path="res://Scripts/bat.gd" id="1_xk6rr"]
-[ext_resource type="Texture2D" uid="uid://bsinu64h6e81g" path="res://Sprites/bat_placeholder.png" id="2_a7q4d"]
+[ext_resource type="Texture2D" uid="uid://1sm5ui5k4wmw" path="res://Sprites/bat.png" id="2_ghb1m"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yb83i"]
 radius = 85.5862
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4n8uw"]
+atlas = ExtResource("2_ghb1m")
+region = Rect2(0, 0, 5, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ph5hi"]
+atlas = ExtResource("2_ghb1m")
+region = Rect2(5, 0, 5, 4)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wx2g8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4n8uw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ph5hi")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Bat" type="CharacterBody2D"]
 z_index = 1
@@ -12,16 +34,16 @@ collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_xk6rr")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(1, 1)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("2_a7q4d")
-
 [node name="Search" type="Area2D" parent="."]
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Search"]
 shape = SubResource("CircleShape2D_yb83i")
 debug_color = Color(0.964706, 0.290196, 0.231373, 0.419608)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_wx2g8")
+frame_progress = 0.02393
 
 [connection signal="body_entered" from="Search" to="." method="_on_search_body_entered"]

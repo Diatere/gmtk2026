@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://cdpl8cnqhts0t"]
+
+[ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_tmc2y"]
+[ext_resource type="Script" path="res://Scripts/CatapultSprite.gd" id="2_7hyvd"]
+[ext_resource type="PackedScene" uid="uid://cwriuevtklylb" path="res://Scenes/turret.tscn" id="2_pi57x"]
+[ext_resource type="PackedScene" uid="uid://dm8ky2wcs8odo" path="res://Scenes/Projectiles/rock.tscn" id="3_83pak"]
+[ext_resource type="Texture2D" uid="uid://b6ojsysdiqe86" path="res://Sprites/true_ditherslop.png" id="4_10b1t"]
+
+[node name="Catapult" instance=ExtResource("1_tmc2y")]
+maxHealth = 500
+
+[node name="Sprite2D" parent="." index="3"]
+region_rect = Rect2(192, 192, 32, 32)
+
+[node name="Turret" parent="." index="4" instance=ExtResource("2_pi57x")]
+cooldown = 2.5
+projectile = ExtResource("3_83pak")
+
+[node name="fireSprite" type="Sprite2D" parent="." index="5"]
+visible = false
+texture = ExtResource("4_10b1t")
+region_enabled = true
+region_rect = Rect2(224, 192, 32, 32)
+script = ExtResource("2_7hyvd")
+
+[node name="Timer" type="Timer" parent="fireSprite" index="0"]
+wait_time = 1.5
+one_shot = true
+
+[connection signal="Fired" from="Turret" to="fireSprite" method="_on_turret_fired"]
+[connection signal="timeout" from="fireSprite/Timer" to="fireSprite" method="_on_timer_timeout"]

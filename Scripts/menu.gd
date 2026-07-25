@@ -3,7 +3,7 @@ extends Control
 @onready var instructions = $Instructions
 @onready var exitInstructions = $ExitInstructions
 
-const mainScene = "res://Scenes/game.tscn"
+const levelsScene = "res://Scenes/level_select.tscn"
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -13,7 +13,7 @@ func _ready():
 
 func _on_start_pressed():
 	#Stop/switch music
-	get_tree().change_scene_to_file(mainScene) #Switch to level select when made
+	get_tree().change_scene_to_file(levelsScene) #Switch to level select when made
 
 
 func _on_instruction_pressed():
@@ -27,6 +27,6 @@ func _on_quit_pressed():
 func _on_exit_instructions_pressed():
 	Show_Instructions(false)
 
-func Show_Instructions(show:bool):
-	instructions.visible = show
-	exitInstructions.visible = show
+func Show_Instructions(yn:bool):
+	instructions.visible = yn
+	exitInstructions.visible = yn

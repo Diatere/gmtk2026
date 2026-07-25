@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7blmusqg3dwq"
-path="res://.godot/imported/heal_aura_placeholder.png-c7b2e764552d6f01d1d6bf2fe29ee998.ctex"
+uid="uid://n33t46fht7ay"
+path="res://.godot/imported/projectiles.png-410598d2c12eaa39aaf2e649921bc326.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/heal_aura_placeholder.png"
-dest_files=["res://.godot/imported/heal_aura_placeholder.png-c7b2e764552d6f01d1d6bf2fe29ee998.ctex"]
+source_file="res://Sprites/projectiles.png"
+dest_files=["res://.godot/imported/projectiles.png-410598d2c12eaa39aaf2e649921bc326.ctex"]
 
 [params]
 

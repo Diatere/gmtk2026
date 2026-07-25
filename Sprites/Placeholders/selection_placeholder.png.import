@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uk3eyj1to0m1"
-path="res://.godot/imported/wall_placeholder.png-7823822f77030b207a638afd02ced865.ctex"
+uid="uid://cotfememu0uag"
+path="res://.godot/imported/selection_placeholder.png-835a2ea1e5326d331c40b26453d50909.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/wall_placeholder.png"
-dest_files=["res://.godot/imported/wall_placeholder.png-7823822f77030b207a638afd02ced865.ctex"]
+source_file="res://Sprites/Placeholders/selection_placeholder.png"
+dest_files=["res://.godot/imported/selection_placeholder.png-835a2ea1e5326d331c40b26453d50909.ctex"]
 
 [params]
 

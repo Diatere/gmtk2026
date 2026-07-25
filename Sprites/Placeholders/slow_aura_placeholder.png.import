@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://boltpbf6aplc"
-path="res://.godot/imported/enemy_placeholder.png-41674d43bb7f0ddd5d20d9e87944310c.ctex"
+uid="uid://ngcxyeapvxw8"
+path="res://.godot/imported/slow_aura_placeholder.png-52416bbefc366e6d172215f56e765844.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/enemy_placeholder.png"
-dest_files=["res://.godot/imported/enemy_placeholder.png-41674d43bb7f0ddd5d20d9e87944310c.ctex"]
+source_file="res://Sprites/Placeholders/slow_aura_placeholder.png"
+dest_files=["res://.godot/imported/slow_aura_placeholder.png-52416bbefc366e6d172215f56e765844.ctex"]
 
 [params]
 

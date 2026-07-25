@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="CountDown"
-run/main_scene="res://Scenes/game.tscn"
+run/main_scene="res://Scenes/menu.tscn"
 config/features=PackedStringArray("4.2", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
 SignalBus="*res://Scenes/signal_bus.tscn"
+Global="*res://Scripts/Global.gd"
 
 [display]
 
@@ -38,4 +39,7 @@ mouse_right={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="mobile"
+textures/decals/filter=0
+textures/light_projectors/filter=0
