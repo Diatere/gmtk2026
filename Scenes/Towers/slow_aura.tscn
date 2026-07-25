@@ -8,6 +8,7 @@
 radius = 136.015
 
 [node name="SlowAura" instance=ExtResource("1_lxuia")]
+z_index = 1
 maxHealth = 50
 
 [node name="Aura" type="Area2D" parent="." index="0"]
@@ -22,11 +23,13 @@ debug_color = Color(0.470105, 0.753343, 0.871143, 0.42)
 
 [node name="Sprite2D" type="Sprite2D" parent="Aura" index="1"]
 modulate = Color(1, 1, 1, 0.196078)
-z_index = 1
+z_index = 2
+z_as_relative = false
 scale = Vector2(1.05078, 1.05078)
 texture = ExtResource("4_yy8ju")
 
 [node name="Sprite2D" parent="." index="4"]
+z_as_relative = false
 region_rect = Rect2(192, 64, 32, 32)
 
 [connection signal="Disable" from="." to="Aura" method="_on_slow_aura_disable"]

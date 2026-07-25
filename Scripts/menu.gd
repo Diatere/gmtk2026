@@ -7,13 +7,12 @@ const levelsScene = "res://Scenes/level_select.tscn"
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	#Play music
-	pass # Replace with function body.
+	MenuMusic.play()
 
 
 func _on_start_pressed():
-	#Stop/switch music
-	get_tree().change_scene_to_file(levelsScene) #Switch to level select when made
+	#Open level select
+	get_tree().change_scene_to_file(levelsScene) 
 
 
 func _on_instruction_pressed():

@@ -6,7 +6,7 @@ extends CharacterBody2D
 @export var friction = 290
 @export var riverPenalty:float = 0.5
 @export var health:float = 5
-@export var blood = 5
+@export var blood = 8
 @export var damage:float = 10
 @export var spawnBoost:float = 3
 @export var randRange:float = 0.3

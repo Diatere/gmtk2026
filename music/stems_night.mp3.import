@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/stems_night.mp3-9a95e653be2b399c09b4c66aaee23
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
