@@ -27,8 +27,6 @@ shape = SubResource("CircleShape2D_hj4wo")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Bat" index="3"]
 self_modulate = Color(1, 1, 1, 0.0980392)
-z_index = 2
-z_as_relative = false
 scale = Vector2(0.304687, 0.304687)
 texture = ExtResource("4_eyu75")
 
