@@ -187,7 +187,7 @@ texture_region_size = Vector2i(32, 32)
 6:4/0/custom_data_1 = 1
 6:4/0/custom_data_2 = 130
 6:4/0/custom_data_3 = "res://Scenes/Towers/slow_bat.tscn"
-6:4/0/custom_data_4 = "Summons a frozen bat, which slows the movement of any human it approaches.  "
+6:4/0/custom_data_4 = "Summons a frozen bat, which slows the movement of any human it approaches."
 6:4/0/custom_data_5 = true
 6:4/0/custom_data_6 = "- Frozen bat perch - "
 7:4/0 = 0
@@ -219,7 +219,7 @@ texture_region_size = Vector2i(32, 32)
 6:5/0/custom_data_1 = 10
 6:5/0/custom_data_2 = 250
 6:5/0/custom_data_3 = "res://Scenes/Towers/archer.tscn"
-6:5/0/custom_data_4 = "Servants which rapidly fire at and kill nearby humans/"
+6:5/0/custom_data_4 = "Servants which rapidly fire at and kill nearby humans. (Killed humans don't drop blood.)"
 6:5/0/custom_data_5 = true
 6:5/0/custom_data_6 = "- Cursed archers - "
 7:5/0 = 0
@@ -243,9 +243,9 @@ texture_region_size = Vector2i(32, 32)
 6:6/0/custom_data_1 = 15
 6:6/0/custom_data_2 = 500
 6:6/0/custom_data_3 = "res://Scenes/Towers/catapult.tscn"
-6:6/0/custom_data_4 = "Hurls a boulder inscribed with ancient runes, crushing any human that touches it."
+6:6/0/custom_data_4 = "Hurls a boulder inscribed with ancient runes, crushing any human that touches it. (Killed humans don't drop blood.)"
 6:6/0/custom_data_5 = true
-6:6/0/custom_data_6 = "- Anciet catapult - "
+6:6/0/custom_data_6 = "- Ancient catapult - "
 7:6/0 = 0
 7:6/0/custom_data_0 = true
 7:6/0/custom_data_3 = "res://Scenes/Towers/catapult.tscn"
@@ -385,7 +385,8 @@ outline_size = 7
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_22s66"]
-outline_size = 6
+font_size = 14
+outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jttnp"]
@@ -496,13 +497,12 @@ vertical_alignment = 1
 
 [node name="Description" type="Label" parent="TileMap"]
 offset_left = 741.0
-offset_top = 248.0
+offset_top = 238.0
 offset_right = 944.0
-offset_bottom = 398.0
+offset_bottom = 387.0
 text = "[Description]"
 label_settings = SubResource("LabelSettings_22s66")
 horizontal_alignment = 1
-vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Timer" type="Timer" parent="TileMap"]
@@ -552,7 +552,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 script = ExtResource("6_m8iux")
-hints = Array[String](["Protect your castle from the humans! Make sure to check the instructions page if you haven't already. ", "Once night falls, you can safely harvest blood from the mob - which will let you build more towers.", "Your towers are made with cool vampire blood magic which regenerates every night! If only your castle could do the same...", "You will only get a 50% refund from towers which were placed on a previous night, so be mindful when building!", "The humans grows stronger every day! A new human joins the mob each day, and the entire mob gets gradually stronger over time.", "As the seasons shift, each day becomes longer! Every few days, the amount of time you must endure the mob increases slightly.", "The undo button will reset any changes made during the current night.", "The humans plan their route at the start of the day, and will rigidly stick to it - even if it a better route gets created!", "You can only stack so many slowness effects on humans at a time, so make sure to spread them out.", "Humans will only try to break through your towers which obstruct their quickest route, so don't place your important towers in their way!", "Careful packing towers closely together, humans are very clumsy and may bump into them.", "Blockades are even tankier than they look - they knock humans back further, and benefit twice as much from healing!", "Bats struggle to chase humans on their own - make sure to support them with other towers!", "Your healing spells can actually heal your castle! However, it heals slower than normal towers.", "Archers and catapults can be very strong defences, however you won't be able to harvest blood from humans who die before sundown.", "Each hungry bat can only harvest a limited amount of blood each day.", "Humans move half as fast through rivers, and this effect stacks with slowdown effects from your towers!"])
+hints = Array[String](["Protect your castle from the humans! Make sure to check the instructions page if you haven't already. ", "Once night falls, you can safely harvest blood from the mob - which will let you build more towers.", "Your towers are made with cool vampire blood magic which regenerates every night! If only your castle could do the same...", "You will only get a 50% refund from towers which were placed on a previous night, however blockades will not refund any blood.", "The humans grows stronger every day! A new human joins the mob each day, and the entire mob gets gradually stronger over time.", "As the seasons shift, each day becomes longer! Every few days, the length of time you must endure the mob for increases slightly.", "The undo button will reset any changes made during the current night.", "Sometimes it's a good idea not to build anything in a night, as this will let you save up for stronger defences.", "The humans plan their route at the start of the day, and will rigidly stick to it - even if it a better route gets created!", "Slowdown effects (e.g. ice magic) build up over time and can stack together - however, there is a limit to how much each human can be slowed.", "Humans will only try to break through your towers which obstruct their quickest route, so don't place your important towers in their way!", "Blockades are even tankier than they look - they knock humans back slightly further, and benefit more from healing magic!", "Humans move half as fast through rivers, and this effect stacks with slowdown effects from your towers!", "Bats struggle to chase humans on their own - make sure to support them with other towers!", "Spells of eternity can actually heal your castle! However, it heals at a much lower rate than other towers.", "Although archers and catapults provide excellent defence, they can seriously limit how much blood you gain."])
 
 [node name="Sunset" type="ColorRect" parent="."]
 visible = false
