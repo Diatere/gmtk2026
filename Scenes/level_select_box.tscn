@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://cucpxtpufpqf5"]
+[gd_scene load_steps=6 format=3 uid="uid://cucpxtpufpqf5"]
 
 [ext_resource type="PackedScene" uid="uid://nugxuepsd2gy" path="res://Scenes/menu_button.tscn" id="1_2bhsw"]
+[ext_resource type="Texture2D" uid="uid://dhs3ykrjkckqd" path="res://Sprites/level_select_back.png" id="1_5q0aj"]
+[ext_resource type="Script" path="res://Scripts/level_select_box.gd" id="1_e3olg"]
 [ext_resource type="Texture2D" uid="uid://c44mcl6b6j1eb" path="res://Sprites/lvl_easy.png" id="3_kvgub"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_wi268"]
@@ -11,6 +13,7 @@ outline_color = Color(0, 0, 0, 1)
 [node name="Level select box" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_e3olg")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 z_index = -1
@@ -28,6 +31,7 @@ offset_left = 6.0
 offset_top = 6.0
 offset_right = 442.0
 offset_bottom = 166.0
+texture = ExtResource("1_5q0aj")
 expand_mode = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/TextureRect"]
@@ -90,3 +94,5 @@ theme_override_constants/margin_bottom = 5
 layout_mode = 2
 texture = ExtResource("3_kvgub")
 expand_mode = 2
+
+[connection signal="pressed" from="ColorRect/TextureRect/HBoxContainer/VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

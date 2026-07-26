@@ -15,15 +15,14 @@ func Start():
 func _on_back_pressed():
 	get_tree().change_scene_to_file(menuScene)
 
-
-func _on_lvl_1_pressed():
+func _on_lvl_1_selected():
 	Global.Level = 1
 	Start()
 
-func _on_lvl_2_pressed():
+func _on_lvl_2_selected():
 	Global.Level = 2
 	Start()
 
-func _on_lvl_3_pressed():
+func _on_lvl_3_selected():
 	Global.Level = 3
 	Start()
