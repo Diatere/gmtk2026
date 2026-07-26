@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://dr4eilc60nbcg"]
 
 [ext_resource type="Script" path="res://Scripts/level_select.gd" id="1_4mj7f"]
-[ext_resource type="Texture2D" uid="uid://b1kkljchgjilc" path="res://Sprites/key art square.png" id="2_p3xn6"]
+[ext_resource type="Texture2D" uid="uid://bvoe7pq8sdmtt" path="res://Sprites/key art wide.png" id="2_hr105"]
 [ext_resource type="PackedScene" uid="uid://nugxuepsd2gy" path="res://Scenes/menu_button.tscn" id="3_ccind"]
 [ext_resource type="PackedScene" uid="uid://cucpxtpufpqf5" path="res://Scenes/level_select_box.tscn" id="4_g3t8l"]
 [ext_resource type="Texture2D" uid="uid://dbc1lvg1ta8jb" path="res://Sprites/lvl_spiral.png" id="5_ic13n"]
@@ -18,10 +18,9 @@ script = ExtResource("1_4mj7f")
 [node name="Background" type="Sprite2D" parent="."]
 modulate = Color(0.552909, 0.520619, 0.52061, 1)
 z_index = -3
-position = Vector2(576, 309)
-scale = Vector2(3.84, 2.88744)
-texture = ExtResource("2_p3xn6")
-metadata/_edit_lock_ = true
+position = Vector2(575, 325)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("2_hr105")
 
 [node name="Back" parent="." instance=ExtResource("3_ccind")]
 offset_left = 922.0
