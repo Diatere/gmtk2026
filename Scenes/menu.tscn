@@ -1,20 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://bjpev1cdrh6d1"]
+[gd_scene load_steps=6 format=3 uid="uid://bjpev1cdrh6d1"]
 
 [ext_resource type="PackedScene" uid="uid://nugxuepsd2gy" path="res://Scenes/menu_button.tscn" id="1_jmxl5"]
 [ext_resource type="Script" path="res://Scripts/menu.gd" id="1_yg2lf"]
+[ext_resource type="Texture2D" uid="uid://b1kkljchgjilc" path="res://Sprites/key art square.png" id="2_3npdu"]
 [ext_resource type="Texture2D" uid="uid://dbw26a0w06xgq" path="res://Sprites/Placeholders/instructions_placeholder.png" id="3_bji0o"]
-
-[sub_resource type="Gradient" id="Gradient_idx8b"]
-offsets = PackedFloat32Array(0, 0.24359, 0.621795, 0.903846)
-colors = PackedColorArray(0.171197, 0.0200354, 0.0135671, 1, 0.455633, 0.0428961, 0.00180878, 1, 0.766478, 0.136859, 0.00577088, 1, 0.852009, 0.49269, 0.484637, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_4g61l"]
-gradient = SubResource("Gradient_idx8b")
-fill_from = Vector2(0.5, 0.986364)
-fill_to = Vector2(0.486364, 0)
-
-[sub_resource type="LabelSettings" id="LabelSettings_32b1n"]
-font_size = 50
+[ext_resource type="Texture2D" uid="uid://cx7sgwydgbivf" path="res://Sprites/logo wide.png" id="3_wnxvr"]
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -26,9 +16,9 @@ grow_vertical = 2
 script = ExtResource("1_yg2lf")
 
 [node name="Background" type="Sprite2D" parent="."]
-position = Vector2(568, 324)
-scale = Vector2(18.6563, 10.9375)
-texture = SubResource("GradientTexture2D_4g61l")
+position = Vector2(576, 309)
+scale = Vector2(3.84, 2.88744)
+texture = ExtResource("2_3npdu")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -37,43 +27,58 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_top = 25
-theme_override_constants/margin_bottom = 125
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_bottom = 50
+metadata/_edit_lock_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 40
+size_flags_vertical = 4
+theme_override_constants/separation = 400
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="Logo" type="Control" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-size_flags_vertical = 6
-size_flags_stretch_ratio = 2.74
-text = "Sun Down"
-label_settings = SubResource("LabelSettings_32b1n")
-horizontal_alignment = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
-[node name="Start" parent="MarginContainer/VBoxContainer" instance=ExtResource("1_jmxl5")]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/Logo"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -441.0
+offset_top = -52.0
+offset_right = 441.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0705882, 0.0509804, 0, 0.764706)
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="MarginContainer/VBoxContainer/Logo"]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_wnxvr")
+metadata/_edit_lock_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_constants/separation = 100
 
-[node name="Text" parent="MarginContainer/VBoxContainer/Start" index="0"]
-text = "Start
-"
-
-[node name="Instruction" parent="MarginContainer/VBoxContainer" instance=ExtResource("1_jmxl5")]
+[node name="Start" parent="MarginContainer/VBoxContainer/HBoxContainer" instance=ExtResource("1_jmxl5")]
 layout_mode = 2
+LabelText = "Start"
 
-[node name="Text" parent="MarginContainer/VBoxContainer/Instruction" index="0"]
-text = "Instructions
-"
-
-[node name="Quit" parent="MarginContainer/VBoxContainer" instance=ExtResource("1_jmxl5")]
+[node name="Instruction" parent="MarginContainer/VBoxContainer/HBoxContainer" instance=ExtResource("1_jmxl5")]
 layout_mode = 2
+LabelText = "Instructions"
 
-[node name="Text" parent="MarginContainer/VBoxContainer/Quit" index="0"]
-text = "Quit
-"
+[node name="Quit" parent="MarginContainer/VBoxContainer/HBoxContainer" instance=ExtResource("1_jmxl5")]
+layout_mode = 2
+LabelText = "Quit"
 
 [node name="Instructions" type="Sprite2D" parent="."]
 visible = false
@@ -88,17 +93,9 @@ offset_left = 912.0
 offset_top = 552.0
 offset_right = 1120.0
 offset_bottom = 625.0
+LabelText = "Back"
 
-[node name="Text" parent="ExitInstructions" index="0"]
-text = "Back
-"
-
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Instruction" to="." method="_on_instruction_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Instruction" to="." method="_on_instruction_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="ExitInstructions" to="." method="_on_exit_instructions_pressed"]
-
-[editable path="MarginContainer/VBoxContainer/Start"]
-[editable path="MarginContainer/VBoxContainer/Instruction"]
-[editable path="MarginContainer/VBoxContainer/Quit"]
-[editable path="ExitInstructions"]

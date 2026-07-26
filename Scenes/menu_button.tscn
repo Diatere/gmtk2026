@@ -1,17 +1,22 @@
-[gd_scene load_steps=4 format=3 uid="uid://nugxuepsd2gy"]
+[gd_scene load_steps=5 format=3 uid="uid://nugxuepsd2gy"]
+
+[ext_resource type="Script" path="res://Scripts/menu_button.gd" id="1_yyid4"]
 
 [sub_resource type="Gradient" id="Gradient_pycuw"]
-offsets = PackedFloat32Array(0, 0.166667, 0.487179, 0.839744, 1)
-colors = PackedColorArray(0.239878, 0.00441677, 1.20327e-08, 1, 0.717647, 0, 0, 1, 1, 0.0909423, 0.0594644, 1, 0.719454, 2.55093e-06, 5.77569e-07, 1, 0.239216, 0.00392157, 0, 1)
+offsets = PackedFloat32Array(0, 0.28, 0.613333, 1)
+colors = PackedColorArray(0.14902, 0.00392157, 0, 1, 0.547453, 0.113017, 0.0361635, 1, 0.888028, 0.325251, 0.262812, 1, 0.979908, 0.835756, 0.638496, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_2376a"]
 gradient = SubResource("Gradient_pycuw")
 width = 200
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_itb4k"]
 font_size = 28
 
 [node name="MenuButton" type="Button"]
+z_index = 1
 offset_right = 208.0
 offset_bottom = 73.0
 size_flags_horizontal = 4
@@ -19,6 +24,7 @@ size_flags_vertical = 4
 icon = SubResource("GradientTexture2D_2376a")
 flat = true
 icon_alignment = 1
+script = ExtResource("1_yyid4")
 
 [node name="Text" type="Label" parent="."]
 layout_mode = 1
@@ -32,3 +38,17 @@ text = "Text
 label_settings = SubResource("LabelSettings_itb4k")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Background" type="ColorRect" parent="."]
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
