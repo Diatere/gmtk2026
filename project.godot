@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="CountDown"
+config/name="Sundown Rushdown"
 run/main_scene="res://Scenes/menu.tscn"
 config/features=PackedStringArray("4.2", "Mobile")
-config/icon="res://icon.svg"
+config/icon="res://Sprites/icon.png"
 
 [autoload]
 
