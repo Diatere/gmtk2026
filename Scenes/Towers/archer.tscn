@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://wu1vs5jqdol5"]
+
+[ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_04ebc"]
+[ext_resource type="PackedScene" uid="uid://cwriuevtklylb" path="res://Scenes/turret.tscn" id="2_m2p34"]
+[ext_resource type="PackedScene" uid="uid://c8bjwbdnxpq41" path="res://Scenes/Projectiles/arrow.tscn" id="3_bf2v4"]
+
+[node name="Archer" instance=ExtResource("1_04ebc")]
+maxHealth = 200
+
+[node name="Sprite2D" parent="." index="3"]
+region_rect = Rect2(192, 160, 32, 32)
+
+[node name="Turret" parent="Sprite2D" index="0" instance=ExtResource("2_m2p34")]
+cooldown = 0.15
+projectile = ExtResource("3_bf2v4")
+
+[connection signal="Disable" from="." to="Sprite2D/Turret" method="_on_archer_disable"]

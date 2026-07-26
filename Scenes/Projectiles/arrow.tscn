@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://c8bjwbdnxpq41"]
+
+[ext_resource type="PackedScene" uid="uid://drh0ll3feh5xe" path="res://Scenes/Projectiles/!projectile_base.tscn" id="1_qoulp"]
+[ext_resource type="Texture2D" uid="uid://n33t46fht7ay" path="res://Sprites/projectiles.png" id="2_qdqcn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0wbrd"]
+radius = 1.0
+height = 6.0
+
+[node name="Arrow" instance=ExtResource("1_qoulp")]
+speed = 900.0
+damage = 2.0
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_qdqcn")
+region_enabled = true
+region_rect = Rect2(0, 0, 6, 6)
+
+[node name="CollisionShape2D" parent="EnemyCollision" index="0"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_0wbrd")

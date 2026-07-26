@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c11os3sua40u8"]
+
+[ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_fxlry"]
+
+[node name="HugeShield" instance=ExtResource("1_fxlry")]
+maxHealth = 1000
+healMult = 2.0
+bumpPower = 5
+
+[node name="Sprite2D" parent="." index="3"]
+region_rect = Rect2(224, 32, 32, 32)
