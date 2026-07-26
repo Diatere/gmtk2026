@@ -8,6 +8,7 @@
 
 [node name="Catapult" instance=ExtResource("1_tmc2y")]
 maxHealth = 500
+bumpPower = 3
 
 [node name="Sprite2D" parent="." index="3"]
 region_rect = Rect2(192, 192, 32, 32)

@@ -5,7 +5,7 @@
 [node name="BigShield" instance=ExtResource("1_7y5uq")]
 maxHealth = 225
 healMult = 1.5
-bumpPower = 4
+bumpPower = 8
 
 [node name="Sprite2D" parent="." index="3"]
 region_rect = Rect2(192, 32, 32, 32)

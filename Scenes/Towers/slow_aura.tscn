@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://15i1vmlb7ce4"]
 
 [ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_lxuia"]
+[ext_resource type="Texture2D" uid="uid://b0gb3r88mmsv2" path="res://Sprites/slow_aura.png" id="3_7fd3e"]
 [ext_resource type="Script" path="res://Scripts/SlowAura.gd" id="3_bnyjy"]
-[ext_resource type="Texture2D" uid="uid://ngcxyeapvxw8" path="res://Sprites/Placeholders/slow_aura_placeholder.png" id="4_yy8ju"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_l8yu7"]
 radius = 136.015
@@ -15,7 +15,7 @@ maxHealth = 50
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("3_bnyjy")
-slowMult = 0.25
+slowMult = 0.1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aura" index="0"]
 shape = SubResource("CircleShape2D_l8yu7")
@@ -26,7 +26,7 @@ modulate = Color(1, 1, 1, 0.0588235)
 z_index = 2
 z_as_relative = false
 scale = Vector2(1.05078, 1.05078)
-texture = ExtResource("4_yy8ju")
+texture = ExtResource("3_7fd3e")
 
 [node name="Sprite2D" parent="." index="4"]
 z_as_relative = false

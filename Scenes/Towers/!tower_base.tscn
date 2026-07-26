@@ -16,6 +16,7 @@ collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_jqmos")
 maxHealth = 100
+bumpPower = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_vyx5f")

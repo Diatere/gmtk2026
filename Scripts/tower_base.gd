@@ -67,6 +67,8 @@ func Hit(damage:int):
 
 func Update_Health_Bar():
 	healthBar.value = health
+	if persistent:
+		SignalBus.CastleHit.emit(health)
 
 func _on_area_entered(area):
 	if destructable:
