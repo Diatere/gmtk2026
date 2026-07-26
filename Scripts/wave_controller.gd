@@ -13,7 +13,7 @@ var spawnPosition = Vector2.ZERO
 var path:Array[Vector2]
 
 var waveCount = 1
-var waveLength:int = 5 #NUmber of enemies spawned
+var waveLength:int = 500 #NUmber of enemies spawned
 var waveEndDelay:float = 3 
 var speedScale:float = 1
 var damageScale:float = 1
@@ -23,7 +23,10 @@ var endOfRoundBoost = 0.1
 const maxDelayBase:float = 10
 const roundScaling = 0.01
 
+signal roundsSurvived(count)
+
 func _ready():
+	SignalBus.GameOver.connect(Game_Over)
 	sunset.visible = true
 	Update_Wave_Label(true)
 
@@ -110,3 +113,7 @@ func Update_Wave_Label(isNight:bool):
 	else:
 		timeString = "Day "
 	waveCounterLabel.text = timeString + str(waveCount)
+
+func Game_Over():
+	emit_signal("roundsSurvived", waveCount-1)
+	queue_free()

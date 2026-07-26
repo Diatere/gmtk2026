@@ -7,11 +7,12 @@ extends TileMap
 @onready var towerDisplayScene = preload("res://Scenes/tower_selection_display.tscn")
 @onready var bloodLabel = $Blood
 @onready var descriptionLabel = $Description
-@onready var waveStartButton = $"../WaveStartButton"
+@onready var waveStartButton = $"../StartWaveButton"
 @onready var undoButton = $"../UndoButton"
 @onready var selectionBox = $SelectionBox
 @onready var timer = $Timer
 @onready var area2D = $Area2D
+@onready var menuButtons = $"../MenuButtons"
 
 var blood = 100
 var storeBlood = blood
@@ -209,17 +210,6 @@ func Get_Atlas_Data(atlasIdx: Vector2i, data:String):
 	erase_cell(main_layer, tempTileCoords)
 	return cellData
 
-#Wave start button
-func _on_button_pressed():
-	canEdit = false
-	undoButton.visible = false
-	waveStartButton.disabled = true
-	waveStartButton.visible = false
-	descriptionLabel.text = dayDescription
-	Generate_Path()
-	Place_Towers()
-	emit_signal("LoadEnemies", path)
-
 func Add_Blood(value:int):
 	blood += value
 	Update_Blood_Label()
@@ -295,3 +285,12 @@ func Does_Grid_Match_Storage() -> bool:
 func Get_Enemy_Positions():
 	emit_signal("EnemyPositions", area2D.get_overlapping_bodies())
 
+func _on_start_wave_button_pressed():
+	canEdit = false
+	undoButton.visible = false
+	waveStartButton.disabled = true
+	waveStartButton.visible = false
+	descriptionLabel.text = dayDescription
+	Generate_Path()
+	Place_Towers()
+	emit_signal("LoadEnemies", path)

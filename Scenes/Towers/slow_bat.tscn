@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ngcxyeapvxw8" path="res://Sprites/Placeholders/slow_aura_placeholder.png" id="5_anjnt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hj4wo"]
-radius = 31.0161
+radius = 38.0132
 
 [node name="SlowBat" instance=ExtResource("1_q0mc6")]
 maxHealth = 15
@@ -24,10 +24,10 @@ slowMult = 0.5
 shape = SubResource("CircleShape2D_hj4wo")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Bat" index="3"]
-self_modulate = Color(1, 1, 1, 0.137255)
-z_index = 1
+self_modulate = Color(1, 1, 1, 0.0980392)
+z_index = 2
 z_as_relative = false
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.304687, 0.304687)
 texture = ExtResource("5_anjnt")
 
 [node name="Sprite2D" parent="." index="4"]

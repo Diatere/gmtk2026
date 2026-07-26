@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_iggru"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_muj7y"]
-size = Vector2(30, 30)
+size = Vector2(32, 32)
 
 [node name="Wall" instance=ExtResource("1_iggru")]
 destructable = false

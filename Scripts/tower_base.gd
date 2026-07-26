@@ -6,7 +6,7 @@ extends Area2D
 @onready var collision = $CollisionShape2D
 
 @export var destructable = true
-@export var persistent = false
+@export var persistent = false #Only give this to castle - I should've made it an inherited scene imstead
 @export var maxHealPercent:float = noHealCap
 @export var maxHealth = 10
 @export var healMult:float = 1
@@ -39,6 +39,9 @@ func Die():
 	healthBar.visible = false
 	collision.set_deferred("disabled", true)
 	emit_signal("Disable")
+	#End game if castle
+	if persistent:
+		SignalBus.GameOver.emit()
 
 #Used for hurting (or healing) towers
 	#Do negative damage to heal

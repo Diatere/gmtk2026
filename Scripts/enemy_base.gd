@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var acceleration = 300
 @export var friction = 290
 @export var riverPenalty:float = 0.5
+@export var riverFriction:float = 5
 @export var health:float = 5
 @export var blood = 8
 @export var damage:float = 10
@@ -55,8 +56,13 @@ func _physics_process(delta):
 		var collisionVelocity = Vector2.ZERO
 		if towerCollision.Is_Colliding():
 			collisionVelocity += towerCollision.Get_Push_Vector()*delta
+		#Check river collision
+		var inRiver = riverCollision.get_overlapping_areas().size() > 0
 		#Friction
-		moveVelocity = moveVelocity.move_toward(Vector2.ZERO, friction*delta*(1/spawnBoost))
+		var bonusFriction = 0
+		if inRiver:
+			bonusFriction = riverFriction
+		moveVelocity = moveVelocity.move_toward(Vector2.ZERO, (friction+bonusFriction)*delta*(1/spawnBoost))
 		if spawnBoost != 1:
 			spawnBoost = max(1, spawnBoost*0.75)
 		#Check for speed penalties
@@ -65,7 +71,7 @@ func _physics_process(delta):
 		for area in slowdownCollision.get_overlapping_areas():
 			var slowDown = area.Get_Slow()
 			localMaxPenalty += slowDown
-			speedPenalty += slowDown/100
+			speedPenalty += slowDown/50
 		#Caps speed penalty
 		speedPenalty = min(speedPenalty, maxPenalty)
 		#Reduce speed penalty when relevant
@@ -75,7 +81,7 @@ func _physics_process(delta):
 		velocity = (moveVelocity*(1-speedPenalty) + collisionVelocity) *finalSpeedMult * speedScaling
 		modulate = Color(1-speedPenalty, 1-speedPenalty, 1)
 		#Check for river speed penalty
-		if riverCollision.get_overlapping_areas().size() > 0:
+		if inRiver:
 			velocity *= riverPenalty 
 		move_and_slide()
 		#Ensures collision velocity impacts susequent ticks
