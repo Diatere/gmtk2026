@@ -4,3 +4,4 @@ extends Node2D
 signal WaveStart()
 signal WaveOver(waveCount:int)
 signal AddBlood(value:int)
+signal GameOver()
