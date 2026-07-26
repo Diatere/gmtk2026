@@ -47,13 +47,14 @@ frame_progress = 0.0
 [node name="BloodSteal" type="Area2D" parent="Bat" index="2"]
 collision_layer = 0
 script = ExtResource("3_bfyxd")
+remainingBlood = 35
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bat/BloodSteal" index="0"]
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_hxyhc")
 
 [node name="Timer" type="Timer" parent="Bat/BloodSteal" index="1"]
-wait_time = 0.05
+wait_time = 0.1
 one_shot = true
 
 [connection signal="body_entered" from="Bat/Search" to="Bat/Search" method="_on_body_entered"]
