@@ -5,7 +5,7 @@
 [node name="SmallShield" instance=ExtResource("1_jntcr")]
 maxHealth = 35
 healMult = 1.25
-bumpPower = 2
+bumpPower = 4
 
 [node name="Sprite2D" parent="." index="3"]
 region_rect = Rect2(224, 0, 32, 32)

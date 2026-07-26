@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://yt4wrp5rkxtk" path="res://Scenes/Towers/!tower_base.tscn" id="1_8iwg7"]
 [ext_resource type="Script" path="res://Scripts/Heal_aura.gd" id="2_o3pq0"]
-[ext_resource type="Texture2D" uid="uid://b7blmusqg3dwq" path="res://Sprites/Placeholders/heal_aura_placeholder.png" id="2_wlfsw"]
+[ext_resource type="Texture2D" uid="uid://b7blmusqg3dwq" path="res://Sprites/heal_aura.png" id="2_wlfsw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2go3k"]
 radius = 63.0714
@@ -14,7 +14,7 @@ z_index = 1
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("2_o3pq0")
-healStrength = 5
+healStrength = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aura" index="0"]
 shape = SubResource("CircleShape2D_2go3k")
@@ -26,7 +26,7 @@ scale = Vector2(0.488281, 0.488281)
 texture = ExtResource("2_wlfsw")
 
 [node name="HealTimer" type="Timer" parent="Aura" index="2"]
-wait_time = 0.25
+wait_time = 0.2
 autostart = true
 
 [connection signal="Disable" from="." to="Aura" method="_on_heal_disable"]

@@ -1,13 +1,14 @@
 extends CharacterBody2D
 
 @export var maxSpeed = 90
-@export var maxPenalty:float = 0.75 #Caps the speed penalty that can be applied by external effects
+@export var maxPenalty:float = 0.7 #Caps the speed penalty that can be applied by external effects
+@export var minPenalty:float = 0.15 #Extra penalty applied for being in any slow aura
 @export var acceleration = 300
 @export var friction = 290
 @export var riverPenalty:float = 0.5
 @export var riverFriction:float = 5
 @export var health:float = 5
-@export var blood = 8
+@export var blood = 9
 @export var damage:float = 10
 @export var spawnBoost:float = 3
 @export var randRange:float = 0.3
@@ -71,15 +72,21 @@ func _physics_process(delta):
 		for area in slowdownCollision.get_overlapping_areas():
 			var slowDown = area.Get_Slow()
 			localMaxPenalty += slowDown
-			speedPenalty += slowDown/50
+			speedPenalty += slowDown/25
 		#Caps speed penalty
 		speedPenalty = min(speedPenalty, maxPenalty)
 		#Reduce speed penalty when relevant
 		if speedPenalty > localMaxPenalty:
 			speedPenalty = max(0, speedPenalty-max(speedPenalty/100, maxPenalty/1000))
+		#Apply flat penalty
+		var flatPenalty = 0
+		if speedPenalty > 0:
+			flatPenalty = minPenalty
+		#Convert speed penalty to multiplier
+		var penaltyMult = 1-(speedPenalty + flatPenalty)
 		#Apply speed multipliers (including sprite change)
-		velocity = (moveVelocity*(1-speedPenalty) + collisionVelocity) *finalSpeedMult * speedScaling
-		modulate = Color(1-speedPenalty, 1-speedPenalty, 1)
+		velocity = (moveVelocity*penaltyMult + collisionVelocity) *finalSpeedMult * speedScaling
+		modulate = Color(penaltyMult, penaltyMult, 1)
 		#Check for river speed penalty
 		if inRiver:
 			velocity *= riverPenalty 
