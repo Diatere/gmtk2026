@@ -22,14 +22,16 @@ func pause():
 	buttons.visible = pauseState
 	backButton.visible = pauseState
 
+func SwitchScene(scene:String):
+	#Unpause if paused
+	get_tree().paused = false
+	get_tree().change_scene_to_file(scene)
 
 func _on_restart_pressed():
-	pause()
-	get_tree().change_scene_to_file(gameScene) 
+	SwitchScene(gameScene)
 
 func _on_menu_pressed():
-	pause()
-	get_tree().change_scene_to_file(menuScene) 
+	SwitchScene(menuScene)
 
 func _on_back_pressed():
 	pause()

@@ -557,6 +557,7 @@ hints = Array[String](["Protect your castle from the humans! Make sure to check 
 [node name="Sunset" type="ColorRect" parent="."]
 visible = false
 modulate = Color(0, 0, 0, 1)
+self_modulate = Color(1, 1, 1, 0)
 z_index = 50
 offset_left = 32.0
 offset_top = 30.0

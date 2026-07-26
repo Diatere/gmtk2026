@@ -1,0 +1,92 @@
+[gd_scene load_steps=4 format=3 uid="uid://cucpxtpufpqf5"]
+
+[ext_resource type="PackedScene" uid="uid://nugxuepsd2gy" path="res://Scenes/menu_button.tscn" id="1_2bhsw"]
+[ext_resource type="Texture2D" uid="uid://c44mcl6b6j1eb" path="res://Sprites/lvl_easy.png" id="3_kvgub"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wi268"]
+font_size = 20
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Level select box" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 451.0
+offset_bottom = 174.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 442.0
+offset_bottom = 166.0
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/TextureRect"]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/TextureRect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 1.4
+theme_override_constants/separation = 13
+
+[node name="MenuButton" parent="ColorRect/TextureRect/HBoxContainer/VBoxContainer" instance=ExtResource("1_2bhsw")]
+z_index = 2
+layout_mode = 2
+size_flags_stretch_ratio = 1.41
+
+[node name="Label" type="Label" parent="ColorRect/TextureRect/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Difficulty: Easy
+"
+label_settings = SubResource("LabelSettings_wi268")
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/TextureRect/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/TextureRect/HBoxContainer/MarginContainer"]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/TextureRect/HBoxContainer/MarginContainer/ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/TextureRect/HBoxContainer/MarginContainer/ColorRect/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("3_kvgub")
+expand_mode = 2

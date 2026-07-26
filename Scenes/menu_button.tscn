@@ -14,6 +14,8 @@ fill_to = Vector2(0.5, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_itb4k"]
 font_size = 28
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
 
 [node name="MenuButton" type="Button"]
 z_index = 1

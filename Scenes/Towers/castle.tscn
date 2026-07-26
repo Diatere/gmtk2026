@@ -9,5 +9,8 @@ maxHealth = 1500
 healMult = 0.2
 bumpPower = 10
 
+[node name="HealthBar" parent="." index="2"]
+visible = false
+
 [node name="Sprite2D" parent="." index="3"]
 region_rect = Rect2(192, 0, 32, 32)
