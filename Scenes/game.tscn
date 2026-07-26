@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://vm8seep3qru8"]
+[gd_scene load_steps=37 format=3 uid="uid://vm8seep3qru8"]
 
 [ext_resource type="Texture2D" uid="uid://b6ojsysdiqe86" path="res://Sprites/true_ditherslop.png" id="1_yynat"]
 [ext_resource type="Script" path="res://Scripts/TileMap.gd" id="2_dgksi"]
@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://d2tkdcpwa1jab" path="res://music/stems_night.mp3" id="12_2a5ii"]
 [ext_resource type="AudioStream" uid="uid://b1bck4eerpnok" path="res://music/stems_day.mp3" id="13_n4v0g"]
 [ext_resource type="PackedScene" uid="uid://nugxuepsd2gy" path="res://Scenes/menu_button.tscn" id="14_1v8mt"]
+[ext_resource type="Script" path="res://Scripts/DeathScreen.gd" id="15_hp31b"]
 [ext_resource type="Script" path="res://Scripts/PauseMenu.gd" id="15_qslqv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_muekt"]
@@ -433,6 +434,11 @@ fill_from = Vector2(0.5, 1)
 fill_to = Vector2(0.5, 0)
 metadata/_snap_enabled = true
 
+[sub_resource type="LabelSettings" id="LabelSettings_ng5k2"]
+font_size = 40
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_4t8hr"]
 font_size = 72
 outline_size = 24
@@ -563,7 +569,7 @@ shape = SubResource("CapsuleShape2D_1spc7")
 
 [node name="ScreenNotif" type="MarginContainer" parent="."]
 visible = false
-z_index = 100
+z_index = 300
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
@@ -669,7 +675,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_bottom = 175
+theme_override_constants/margin_bottom = 130
 metadata/_edit_lock_ = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MenuButtons/MarginContainer"]
@@ -691,7 +697,36 @@ LabelText = "Menu"
 
 [node name="DeathScreen" type="Node2D" parent="."]
 process_mode = 3
+visible = false
+z_index = 100
 position = Vector2(2, 0)
+script = ExtResource("15_hp31b")
+
+[node name="Fade" type="ColorRect" parent="DeathScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -23.0
+offset_top = -24.0
+offset_right = 1165.0
+offset_bottom = 661.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.544226, 1.31758e-06, 3.36915e-07, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="DeathScreen"]
+offset_left = -2.0
+offset_right = 1150.0
+offset_bottom = 648.0
+mouse_filter = 2
+theme_override_constants/margin_bottom = 350
+
+[node name="Label" type="Label" parent="DeathScreen/MarginContainer"]
+layout_mode = 2
+text = "You survived 0 days."
+label_settings = SubResource("LabelSettings_ng5k2")
+horizontal_alignment = 1
 
 [node name="PauseMenu" type="Node2D" parent="."]
 process_mode = 3
@@ -735,6 +770,7 @@ metadata/_edit_lock_ = true
 
 [connection signal="EnemyPositions" from="TileMap" to="Count" method="_on_tile_map_enemy_positions"]
 [connection signal="LoadEnemies" from="TileMap" to="Wave Controller" method="_on_tile_map_load_enemies"]
+[connection signal="roundsSurvived" from="Wave Controller" to="DeathScreen" method="_on_wave_controller_rounds_survived"]
 [connection signal="pressed" from="UndoButton" to="TileMap" method="_on_undo_button_pressed"]
 [connection signal="body_entered" from="Count/EnemyCollision" to="Count" method="_on_enemy_collision_body_entered"]
 [connection signal="timeout" from="ScreenNotif/Timer" to="ScreenNotif" method="_on_timer_timeout"]

@@ -13,7 +13,6 @@ extends TileMap
 @onready var timer = $Timer
 @onready var area2D = $Area2D
 @onready var menuButtons = $"../MenuButtons"
-@onready var popUp = $"../ScreenNotif"
 
 var blood = 100
 var storeBlood = blood
@@ -55,7 +54,6 @@ signal EnemyPositions(positions:Array[Node2D])
 func _ready():
 	SignalBus.AddBlood.connect(Add_Blood)
 	SignalBus.WaveOver.connect(Wave_Over)
-	SignalBus.GameOver.connect(Game_Over)
 	descriptionLabel.text = baseDescription
 	#Setup stuff
 	Set_Level()
@@ -296,6 +294,3 @@ func _on_start_wave_button_pressed():
 	Generate_Path()
 	Place_Towers()
 	emit_signal("LoadEnemies", path)
-
-func Game_Over():
-	popUp.DisplayMessage("Count down...", -1)
