@@ -12,7 +12,7 @@ bumpPower = 2
 region_rect = Rect2(192, 160, 32, 32)
 
 [node name="Turret" parent="Sprite2D" index="0" instance=ExtResource("2_m2p34")]
-cooldown = 0.15
+cooldown = 0.3
 projectile = ExtResource("3_bf2v4")
 
 [connection signal="Disable" from="." to="Sprite2D/Turret" method="_on_archer_disable"]

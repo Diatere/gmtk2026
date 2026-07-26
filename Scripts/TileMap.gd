@@ -94,10 +94,6 @@ func _process(_delta):
 		if abs(diff) < 5:
 			displayedBlood += diff
 		Update_Blood_Label()
-	
-	#DEBUG!!! REMEMBER TO DELETE
-	if Input.is_action_pressed("ui_accept"):
-		blood+=1000
 
 func Set_Description(atlasIdx:Vector2i):
 	descriptionLabel.text = str(Get_Atlas_Data(atlasIdx, dataName)) +"\nCost: " + str(Get_Atlas_Data(atlasIdx, dataCost)) + "\n\n" + str(Get_Atlas_Data(atlasIdx, dataDescription))
