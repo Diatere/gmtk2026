@@ -25,6 +25,10 @@ MenuMusic="*res://Scenes/menu_music.tscn"
 
 window/stretch/mode="viewport"
 
+[dotnet]
+
+project/assembly_name="CountDown"
+
 [input]
 
 mouse_left={
