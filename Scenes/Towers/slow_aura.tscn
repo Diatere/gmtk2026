@@ -15,14 +15,14 @@ maxHealth = 50
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("3_bnyjy")
-slowMult = 0.22
+slowMult = 0.25
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aura" index="0"]
 shape = SubResource("CircleShape2D_l8yu7")
 debug_color = Color(0.470105, 0.753343, 0.871143, 0.42)
 
 [node name="Sprite2D" type="Sprite2D" parent="Aura" index="1"]
-modulate = Color(1, 1, 1, 0.196078)
+modulate = Color(1, 1, 1, 0.0588235)
 z_index = 2
 z_as_relative = false
 scale = Vector2(1.05078, 1.05078)

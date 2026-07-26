@@ -41,7 +41,7 @@ vertical_alignment = 1
 metadata/_edit_lock_ = true
 
 [node name="Background" type="ColorRect" parent="."]
-z_as_relative = false
+z_index = -1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

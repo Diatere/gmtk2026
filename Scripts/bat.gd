@@ -4,12 +4,11 @@ extends CharacterBody2D
 @export var acceleration:float = 125
 @export var friction:float = 75
 @export var wanderRadius:int = 75
-@export var seekRadius:int = 150
 @export var chaseRadius:int = 300
 
-@export var chaseSpeedBoost:float = 200
+@export var chaseSpeedBoost:float = 125
 @export var chaseAccelBoost:float = 500
-@export var chaseFrictionBoost:float = 175
+@export var chaseFrictionBoost:float = 400
 
 @onready var searchArea = $Search
 @onready var sprite = $AnimatedSprite2D
@@ -71,7 +70,7 @@ func Accelerate_Toward_Point(target, delta):
 #Choose target if in range + don't already have one
 #NOTE - chaseTarget check should be redundant
 func _on_search_body_entered(body):
-	if Target_In_Range(body.global_position, seekRadius) && chaseTarget == null:
+	if chaseTarget == null:
 		chaseTarget = body
 		searchArea.set_deferred("monitoring", false)
 		maxSpeed += chaseSpeedBoost

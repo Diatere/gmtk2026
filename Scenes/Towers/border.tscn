@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://diqq0swrxvsvc"]
+
+[ext_resource type="PackedScene" uid="uid://cirwwi6tbqw3d" path="res://Scenes/Towers/wall.tscn" id="1_r3hk7"]
+
+[node name="Border" instance=ExtResource("1_r3hk7")]
+collision_layer = 132
