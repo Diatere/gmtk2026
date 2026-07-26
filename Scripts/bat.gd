@@ -61,7 +61,7 @@ func Choose_New_Wander_Target():
 
 #Check if target within range
 func Target_In_Range(target:Vector2, radius:int):
-	return spawnPos.distance_to(target) <= radius
+	return global_position.distance_to(target) <= radius
 
 #Move toward target
 func Accelerate_Toward_Point(target, delta):

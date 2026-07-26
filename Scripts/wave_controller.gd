@@ -13,13 +13,15 @@ var spawnPosition = Vector2.ZERO
 var path:Array[Vector2]
 
 var waveCount = 1
-var waveLength:int = 10 #NUmber of enemies spawned
-var waveEndDelay:float = 5
+var waveLength:int = 5 #NUmber of enemies spawned
+var waveEndDelay:float = 3 
 var speedScale:float = 1
 var damageScale:float = 1
 var healthScale:float = 1
+var endOfRoundBoost = 0.1
 
 const maxDelayBase:float = 10
+const roundScaling = 0.01
 
 func _ready():
 	sunset.visible = true
@@ -92,12 +94,13 @@ func Scale_Wave():
 	waveLength += 1
 	match waveCount%3:
 		0:
-			waveEndDelay += 1
+			waveEndDelay += endOfRoundBoost*5
 		1:
-			damageScale += 0.1
-			healthScale += 0.2
+			damageScale += endOfRoundBoost
+			healthScale += endOfRoundBoost
 		2:
-			speedScale += 0.1
+			speedScale += endOfRoundBoost
+	endOfRoundBoost += roundScaling
 
 #Change text on the wave label
 func Update_Wave_Label(isNight:bool):
