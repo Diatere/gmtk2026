@@ -22,6 +22,7 @@ const finalSpeedMult = 10 #Stops every other speed value from being absurdly big
 const spriteSheetX = 3
 const spriteSheetY = 2
 const spriteSize = 4
+const playArea:Rect2 = Rect2(40, 38, 660, 596)
 
 var path:Array[Vector2]
 var nextCell = 0
@@ -31,6 +32,7 @@ var speedPenalty:float = 0
 
 func _ready():
 	SignalBus.WaveOver.connect(On_Wave_Clear)
+	SignalBus.Failsafe.connect(Die)
 	#Randomise sprite
 	var rng = RandomNumberGenerator.new()
 	var spritePos = Vector2(rng.randi_range(1, spriteSheetX)-1, rng.randi_range(1, spriteSheetY)-1)
@@ -91,6 +93,10 @@ func _physics_process(delta):
 		if inRiver:
 			velocity *= riverPenalty 
 		move_and_slide()
+		#Ensure not clipped outside of play area
+		if !playArea.has_point(global_position):
+			global_position.x = max(min(global_position.x, playArea.position.x + playArea.size.x), playArea.position.x)
+			global_position.y = max(min(global_position.y, playArea.position.y + playArea.size.y), playArea.position.y)
 		#Ensures collision velocity impacts susequent ticks
 			#Done seperately so that collision velocity isn't reduced by slowdown
 		moveVelocity += collisionVelocity

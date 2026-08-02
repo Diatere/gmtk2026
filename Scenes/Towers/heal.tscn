@@ -22,6 +22,7 @@ debug_color = Color(0.878837, 0.171407, 0.722044, 0.42)
 
 [node name="Sprite2D" type="Sprite2D" parent="Aura" index="1"]
 modulate = Color(1, 1, 1, 0.196078)
+z_index = 1
 scale = Vector2(0.488281, 0.488281)
 texture = ExtResource("2_wlfsw")
 

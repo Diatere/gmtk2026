@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
-@export var maxSpeed:float = 300
-@export var acceleration:float = 125
-@export var friction:float = 75
+@export var baseMaxSpeed:float = 300
+@export var baseAcceleration:float = 125
+@export var baseFriction:float = 75
 @export var wanderRadius:int = 75
 @export var chaseRadius:int = 300
 
@@ -13,9 +13,13 @@ extends CharacterBody2D
 @onready var searchArea = $Search
 @onready var sprite = $AnimatedSprite2D
 
+var maxSpeed:float = baseMaxSpeed
+var acceleration:float = baseAcceleration
+var friction:float = baseFriction
 var spawnPos:Vector2
 var wanderTarget:Vector2
 var chaseTarget:Node2D = null
+
 
 const finalSpeedMult = 100
 const wanderTargetDistance = 25
@@ -34,14 +38,17 @@ func _physics_process(delta):
 		if Target_In_Range(chaseTarget.global_position, chaseRadius):
 			Accelerate_Toward_Point(chaseTarget.global_position, delta)
 		else:
-			#Forget target + look for new one if not
+			#Forget target
 			chaseTarget = null
 			searchArea.monitoring = true
-			#Bonus friction application to prevent getting launched
-			maxSpeed -= chaseSpeedBoost
-			acceleration -= chaseAccelBoost
-			friction -= chaseFrictionBoost
+			maxSpeed = baseMaxSpeed
+			acceleration = baseAcceleration
+			friction = baseFriction
 	else:
+		#Check for targets currently inside search area
+		var targets:Array = searchArea.get_overlapping_bodies()
+		if !targets.is_empty():
+			_on_search_body_entered(targets[0])
 		#If target reached, choose new target after short delay
 		if global_position.distance_to(wanderTarget) < wanderTargetDistance:
 			Choose_New_Wander_Target()
@@ -55,6 +62,9 @@ func Apply_Friction(delta):
 
 #Selects a target to wander to
 func Choose_New_Wander_Target():
+	maxSpeed = baseMaxSpeed
+	acceleration = baseAcceleration
+	friction = baseFriction
 	var rng = RandomNumberGenerator.new()
 	wanderTarget = spawnPos + Vector2(rng.randf_range(-wanderRadius, wanderRadius), rng.randf_range(-wanderRadius, wanderRadius))
 
@@ -68,19 +78,15 @@ func Accelerate_Toward_Point(target, delta):
 	velocity = velocity.move_toward(direction * maxSpeed, acceleration * delta)
 
 #Choose target if in range + don't already have one
-#NOTE - chaseTarget check should be redundant
 func _on_search_body_entered(body):
 	if chaseTarget == null:
 		chaseTarget = body
-		searchArea.set_deferred("monitoring", false)
-		maxSpeed += chaseSpeedBoost
-		acceleration += chaseAccelBoost
-		friction += chaseFrictionBoost
-
+		maxSpeed = baseMaxSpeed+chaseSpeedBoost
+		acceleration = baseAcceleration + chaseAccelBoost
+		friction = baseFriction + chaseFrictionBoost
 
 func _on_slow_bat_disable():
 	queue_free()
-
 
 func _on_blood_steal_rest():
 	searchArea.monitoring = false
