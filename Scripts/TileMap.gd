@@ -14,6 +14,8 @@ extends TileMap
 @onready var area2D = $Area2D
 @onready var menuButtons = $"../MenuButtons"
 
+@export var debug:bool
+
 var blood = 100
 var storeBlood = blood
 var displayedBlood = blood
@@ -48,7 +50,7 @@ const dataBreakable = "canBreak"
 const dataName = "name"
 
 signal LoadEnemies(path:Array[Vector2])
-signal EnemyPositions(positions:Array[Node2D])
+signal EnemyPositions(positions:Array[Vector2])
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -94,6 +96,10 @@ func _process(_delta):
 		if abs(diff) < 5:
 			displayedBlood += diff
 		Update_Blood_Label()
+	#DEBUG
+	if debug:
+		if Input.is_action_pressed("ui_accept"):
+			blood += 1000
 
 func Set_Description(atlasIdx:Vector2i):
 	descriptionLabel.text = str(Get_Atlas_Data(atlasIdx, dataName)) +"\nCost: " + str(Get_Atlas_Data(atlasIdx, dataCost)) + "\n\n" + str(Get_Atlas_Data(atlasIdx, dataDescription))
@@ -279,7 +285,11 @@ func Does_Grid_Match_Storage() -> bool:
 	return true
 
 func Get_Enemy_Positions():
-	emit_signal("EnemyPositions", area2D.get_overlapping_bodies())
+	@warning_ignore("unassigned_variable")
+	var positions:Array[Vector2]
+	for body in area2D.get_overlapping_bodies():
+		positions.append(body.global_position)
+	emit_signal("EnemyPositions", positions)
 
 func _on_start_wave_button_pressed():
 	canEdit = false

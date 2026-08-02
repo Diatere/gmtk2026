@@ -555,20 +555,17 @@ script = ExtResource("6_m8iux")
 hints = Array[String](["Protect your castle from the humans! Make sure to check the instructions page if you haven't already. ", "Once night falls, you can safely harvest blood from the mob - which will let you build more towers.", "Your towers are made with cool vampire blood magic which regenerates every night! If only your castle could do the same...", "You will only get a 50% refund from towers which were placed on a previous night, however blockades will not refund any blood.", "The humans grows stronger every day! A new human joins the mob each day, and the entire mob gets gradually stronger over time.", "As the seasons shift, each day becomes longer! Every few days, the length of time you must endure the mob for increases slightly.", "The undo button will reset any changes made during the current night.", "Sometimes it's a good idea not to build anything in a night, as this will let you save up for stronger defences.", "The humans plan their route at the start of the day, and will rigidly stick to it - even if it a better route gets created!", "Slowdown effects (e.g. ice magic) build up over time and can stack together - however, there is a limit to how much each human can be slowed.", "Humans will only try to break through your towers which obstruct their quickest route, so don't place your important towers in their way!", "Blockades are even tankier than they look - they knock humans back slightly further, and benefit more from healing magic!", "Humans move half as fast through rivers, and this effect stacks with slowdown effects from your towers!", "Bats struggle to chase humans on their own - make sure to support them with other towers!", "Spells of eternity can actually heal your castle! However, it heals at a much lower rate than other towers.", "Although archers and catapults provide excellent defence, they can seriously limit how much blood you gain."])
 
 [node name="Sunset" type="ColorRect" parent="."]
-visible = false
-modulate = Color(0, 0, 0, 1)
-self_modulate = Color(1, 1, 1, 0)
-z_index = 50
+z_index = 99
 offset_left = 32.0
 offset_top = 30.0
 offset_right = 708.0
 offset_bottom = 642.0
-color = Color(0.835294, 0.207843, 0.054902, 0.67451)
+color = Color(0.835294, 0.207843, 0.054902, 0.6)
 metadata/_edit_lock_ = true
 
 [node name="Count" type="CharacterBody2D" parent="."]
 visible = false
-z_index = 10
+z_index = 100
 position = Vector2(339, 52)
 scale = Vector2(4, 4)
 collision_layer = 0
@@ -599,12 +596,14 @@ offset_right = 1152.0
 offset_bottom = 648.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_top = 225
 theme_override_constants/margin_bottom = 225
 script = ExtResource("9_b8nwh")
 
 [node name="ColorRect" type="ColorRect" parent="ScreenNotif"]
 layout_mode = 2
+mouse_filter = 2
 color = Color(0.113725, 0, 0, 0.627451)
 metadata/_edit_lock_ = true
 
@@ -824,6 +823,7 @@ color = Color(0.229603, 0.0751303, 0.0516642, 1)
 [connection signal="LoadEnemies" from="TileMap" to="Wave Controller" method="_on_tile_map_load_enemies"]
 [connection signal="roundsSurvived" from="Wave Controller" to="DeathScreen" method="_on_wave_controller_rounds_survived"]
 [connection signal="pressed" from="UndoButton" to="TileMap" method="_on_undo_button_pressed"]
+[connection signal="targets_updated" from="Count" to="Count" method="_on_targets_updated"]
 [connection signal="body_entered" from="Count/EnemyCollision" to="Count" method="_on_enemy_collision_body_entered"]
 [connection signal="timeout" from="ScreenNotif/Timer" to="ScreenNotif" method="_on_timer_timeout"]
 [connection signal="pressed" from="StartWaveButton" to="TileMap" method="_on_start_wave_button_pressed"]
